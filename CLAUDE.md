@@ -1,5 +1,7 @@
 # How to use this repo as the student's security lexicon
 
+**New session? Read [SESSION_CONTEXT.md](SESSION_CONTEXT.md) first**: what this repo is, its sources and layout, how it was built (`tools/`), and what is left to do.
+
 The student studies ITU "Introduction to Security 2026" and asks questions about the pensum. Answer from this repo, cite where it is taught and where to read it.
 
 Lookup order:

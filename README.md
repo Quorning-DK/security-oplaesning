@@ -6,6 +6,8 @@ A searchable, Markdown copy of the whole course (slides, textbook, exercises, pa
 
 | Path | What |
 |---|---|
+| [SESSION_CONTEXT.md](SESSION_CONTEXT.md) | Briefing for new Claude sessions: what the repo is, how it was built, next steps |
+| `tools/` | Scripts and the subagent prompt used to build the index |
 | [GLOSSARY.md](GLOSSARY.md) | ~550 terms A–Z: definition, slide, textbook §, lecture |
 | [book/INDEX.md](book/INDEX.md) | Berkeley CS161 textbook, one file per chapter (0–39) with section list and PDF pages |
 | [book/COVERAGE.md](book/COVERAGE.md) | Reverse map: textbook chapter → lectures that use it |
