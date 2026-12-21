@@ -2,7 +2,7 @@
 
 The student practises with the **Security exam quiz** artifact (claude.ai artifact slug `a40dcc49-99cd-40d7-8e4f-d389a48e6c74`, https://claude.ai/artifact/MFyAVBpeLFVt7CyTXSP5aj). The page reads its questions from the artifact's database, so adding a question = writing a document; the page itself does not need to be republished.
 
-A scheduled task runs every morning before 08:00 Copenhagen time and adds **one new question per subject (8 a day)**. It started with 5 per subject on 2026-12-21.
+A scheduled task runs every morning before 08:00 Copenhagen time and adds **three new questions per subject (24 a day)**. It started with 5 per subject on 2026-12-21 (1 per subject a day until the student asked for 3 the same day).
 
 ## Where the data lives
 
@@ -34,11 +34,11 @@ Database rules: `questions` and `quiz` are readable by viewers and writable only
 
 1. Dump the current questions: `db_list` with slug above, collection `questions`, `limit` 1000, `as_file` true. Then `python3 -I tools/quiz_from_db.py <that file> .` to rebuild `quiz/questions.json`.
 2. Read `quiz/questions.json` so you do not repeat a question or an angle already asked. Pick a **new concept** per subject (rotate through the lecture's INDEX.md concept table and quiz, and the slide-by-slide map).
-3. Write 8 questions (one per subject id) to a JSON list file outside the repo, format below, **correct option first**.
+3. Write 24 questions (three per subject id, each on a different concept) to a JSON list file outside the repo, format below, **correct option first**.
 4. `python3 -I tools/quiz_add.py <that file> .` shuffles options, assigns ids, appends to `quiz/questions.json` and writes `quiz/last-added.json`.
 5. `python3 -I tools/quiz_db_files.py quiz/last-added.json <outdir in your working dir, not /tmp> .` writes one file per question and prints the ops. Call `db_write_files` with those ops (op `set`, path `questions/<id>`, no ifVersion since they are new).
-6. Check with `db_list` (collection `questions`) that the count went up by 8.
-7. Update `SESSION_CONTEXT.md` (Last updated + a Changelog line: "YYYY-MM-DD: 8 quiz questions added (ids ...)"), commit `quiz/` and `SESSION_CONTEXT.md`, push.
+6. Check with `db_list` (collection `questions`) that the count went up by 24.
+7. Update `SESSION_CONTEXT.md` (Last updated + a Changelog line: "YYYY-MM-DD: 24 quiz questions added (ids ...)"), commit `quiz/` and `SESSION_CONTEXT.md`, push.
 
 Input format for `quiz_add.py` (one object per question):
 
