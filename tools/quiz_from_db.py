@@ -19,7 +19,7 @@ for line in open(src):
     d = r.get("data")
     if not isinstance(d, dict) or not isinstance(d.get("options"), list) or len(d["options"]) != 4:
         continue
-    keep = ("subject", "added", "question", "options", "answer", "explanation", "slides", "book")
+    keep = ("subject", "added", "question", "options", "answer", "explanation", "details", "slides", "book")
     qs.append({"id": r["id"], **{k: d.get(k) for k in keep}})
 order = list(SUBJECTS)
 qs.sort(key=lambda q: (order.index(q["subject"]) if q["subject"] in order else 99, q["id"]))

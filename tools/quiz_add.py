@@ -5,7 +5,8 @@ Usage: python3 -I tools/quiz_add.py <new.json> [repo]
 
 <new.json> is a JSON list of objects with keys:
   s (subject id), q (question), o (4 options, the CORRECT one FIRST),
-  e (explanation), sl (slide ref), bk (textbook ref), and optional d (date added, YYYY-MM-DD).
+  e (short explanation, 2-4 sentences), x (full explanation, about 150-200 words, paragraphs
+  separated by blank lines), sl (slide ref), bk (textbook ref), and optional d (date added, YYYY-MM-DD).
 The script shuffles the options (seeded by the question id, so it is reproducible),
 assigns ids <subject>-NNN, and appends to quiz/questions.json.
 """
@@ -36,6 +37,7 @@ def main():
         s = n["s"]
         assert s in SUBJECTS, s
         assert len(n["o"]) == 4, n["q"]
+        assert len(n.get("x", "").split()) >= 80, "missing or too short full explanation (x): " + n["q"][:60]
         if n["q"].strip().lower() in seen:
             print("skip duplicate:", n["q"][:60]); continue
         num = 1 + sum(1 for q in qs if q["subject"] == s)
@@ -44,7 +46,7 @@ def main():
         order = list(range(4)); rng.shuffle(order)
         opts = [n["o"][i] for i in order]
         q = {"id": qid, "subject": s, "added": n.get("d", today), "question": n["q"],
-             "options": opts, "answer": order.index(0), "explanation": n["e"],
+             "options": opts, "answer": order.index(0), "explanation": n["e"], "details": n["x"],
              "slides": n["sl"], "book": n["bk"]}
         qs.append(q); seen.add(n["q"].strip().lower()); added.append(q)
     json.dump(data, open(path, "w"), ensure_ascii=False, indent=1)

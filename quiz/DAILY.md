@@ -44,9 +44,12 @@ Input format for `quiz_add.py` (one object per question):
 
 ```json
 {"s": "sym", "q": "Question text…", "o": ["correct option", "wrong 1", "wrong 2", "wrong 3"],
- "e": "Why the answer is right and why the tempting wrong ones are wrong (2-4 sentences).",
+ "e": "Short explanation: why the answer is right and why the tempting wrong ones are wrong (2-4 sentences).",
+ "x": "Full explanation (about 150-200 words, paragraphs separated by a blank line, lists as '- ' lines).",
  "sl": "L3 lecture3 s.33-34", "bk": "§6.6"}
 ```
+
+The full explanation (`x`, stored as `details`) is shown under the short one after the student answers. It must teach the concept, not just repeat the answer: define the concept, walk through why the correct option is right (step by step for calculations and protocol traces), say why each wrong option is wrong (by its content, not by letter, since options are shuffled), and end with an exam tip or the slides-vs-book difference where there is one. `quiz_add.py` refuses a question whose full explanation is missing or under 80 words.
 
 ## How to write a question (match the exam)
 
