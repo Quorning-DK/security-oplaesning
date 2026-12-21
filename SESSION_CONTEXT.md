@@ -34,7 +34,8 @@ Everything here is Markdown text extracted from the course material, plus indexe
 - The student practises in the **Security exam quiz** artifact (https://claude.ai/artifact/MFyAVBpeLFVt7CyTXSP5aj, slug `a40dcc49-99cd-40d7-8e4f-d389a48e6c74`), which works on phone too. One multiple-choice question per card, 4 options like the exam; after answering it shows the answer, a short explanation, a full explanation (~150-200 words), and slide + textbook refs. The student's answers are saved per account. "All subjects" is shuffled each visit, and the four options are shuffled every time a question is shown; a single subject shows newest first.
 - 8 subjects (ids `goals net sym asym chan aac fw pen`, see `quiz/DAILY.md`). Started 2026-12-21 with 5 per subject (40).
 - A scheduled task ("Daily security quiz questions", every day 07:43 Europe/Copenhagen) adds 3 new questions per subject (24 a day) and pushes a phone notification. Procedure and writing rules: `quiz/DAILY.md`.
-- Questions live in the artifact's database (source of truth). `quiz/questions.json` is the repo copy, `quiz/index.html` the page. Scripts: `tools/quiz_add.py`, `tools/quiz_db_files.py`, `tools/quiz_from_db.py`.
+- Questions live in the artifact's database (source of truth). `quiz/questions.json` is the repo copy, `quiz/index.html` the page. Scripts: `tools/quiz_add.py`, `tools/quiz_db_files.py`, `tools/quiz_from_db.py`, `tools/build_offline_quiz.py`.
+- Offline copy for anyone without the artifact: `quiz/quiz-offline.html` (all questions built in, progress in the browser). `SETUP.md` is the guide for sharing the repo with classmates.
 
 ## Lecture folders
 
@@ -91,6 +92,7 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 
 ## Changelog
 
+- 2026-12-21: `SETUP.md` added (guide for classmates: offline quiz, reading the repo, own Claude quiz + daily task). Offline quiz `quiz/quiz-offline.html` built by `tools/build_offline_quiz.py` (the page uses built-in `window.QUIZ_DATA` when present); daily procedure now rebuilds it.
 - 2026-12-21: Quiz page shuffles the answer options every time a question is shown (letters A-D follow the shown order).
 - 2026-12-21: Every quiz question now has a full explanation (`details`, ~150-200 words) shown after answering; written for the 40 existing questions, required by `tools/quiz_add.py` and `quiz/DAILY.md` for new ones.
 - 2026-12-21: Quiz page: "All subjects" shows questions in a random order (new shuffle each visit); Skip no longer bounces between two questions.

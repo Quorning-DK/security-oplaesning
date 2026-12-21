@@ -14,6 +14,7 @@ A scheduled task runs every morning before 08:00 Copenhagen time and adds **thre
 | Repo copy of all questions | `quiz/questions.json` (rebuilt from the database every run) |
 | Last batch added | `quiz/last-added.json` |
 | The page | `quiz/index.html` (republish only if the page itself changes) |
+| Offline copy | `quiz/quiz-offline.html`: the page with all questions built in, progress in localStorage; rebuilt every run |
 
 Database rules: `questions` and `quiz` are readable by viewers and writable only by the owner.
 
@@ -38,7 +39,10 @@ Database rules: `questions` and `quiz` are readable by viewers and writable only
 4. `python3 -I tools/quiz_add.py <that file> .` shuffles options, assigns ids, appends to `quiz/questions.json` and writes `quiz/last-added.json`.
 5. `python3 -I tools/quiz_db_files.py quiz/last-added.json <outdir in your working dir, not /tmp> .` writes one file per question and prints the ops. Call `db_write_files` with those ops (op `set`, path `questions/<id>`, no ifVersion since they are new).
 6. Check with `db_list` (collection `questions`) that the count went up by 24.
-7. Update `SESSION_CONTEXT.md` (Last updated + a Changelog line: "YYYY-MM-DD: 24 quiz questions added (ids ...)"), commit `quiz/` and `SESSION_CONTEXT.md`, push.
+7. Rebuild the offline copy: `python3 -I tools/build_offline_quiz.py .` (writes `quiz/quiz-offline.html`).
+8. Update `SESSION_CONTEXT.md` (Last updated + a Changelog line: "YYYY-MM-DD: 24 quiz questions added (ids ...)"), commit `quiz/` and `SESSION_CONTEXT.md`, push.
+
+Other people can set up their own copy of this (own artifact + own scheduled task): see `SETUP.md` section 3c.
 
 Input format for `quiz_add.py` (one object per question):
 

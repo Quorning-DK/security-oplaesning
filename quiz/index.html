@@ -177,6 +177,7 @@ const boot=d=>{if(d&&d.subject)st={...st,...d,seed:d.seed||st.seed};render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 
 (async()=>{
+  if(window.QUIZ_DATA){subjects=QUIZ_DATA.subjects||{};questions=QUIZ_DATA.questions||[];$('note').textContent='Offline copy with '+questions.length+' questions (built '+(QUIZ_DATA.built||'')+'). Your answers are saved in this browser only. Rebuild it with tools/build_offline_quiz.py to get newer questions.';render();return}
   const timer=setTimeout(()=>{if(!questions.length)$('card').innerHTML='<div class="empty"><h2>Can\'t reach the questions yet</h2><p>Check your connection, or that you are signed in to Claude.</p></div>'},10000);
   db=await window.claude?.use?.('db').catch(()=>null);
   if(!db){clearTimeout(timer);$('card').innerHTML='<div class="empty"><h2>Sign in to see the questions</h2><p>The questions are stored with your Claude account.</p></div>';return}

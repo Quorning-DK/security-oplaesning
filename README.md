@@ -2,6 +2,8 @@
 
 A searchable, Markdown copy of the whole course (slides, textbook, exercises, past exams), with every lecture mapped to the textbook sections that explain it. Built so Claude can answer questions fast, but it works for reading too.
 
+**Sharing with classmates? Start with [SETUP.md](SETUP.md)**: offline quiz, how to read the repo, and how to get your own Claude quiz with daily questions.
+
 ## Where things are
 
 | Path | What |
