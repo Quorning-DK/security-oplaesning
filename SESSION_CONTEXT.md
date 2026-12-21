@@ -2,6 +2,8 @@
 
 This file briefs a new Claude session on what this repo is, how it was built, and how to work in it. `CLAUDE.md` (auto-loaded) points here.
 
+**Last updated:** 2026-12-21. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
+
 ## What this repo is
 
 A study environment for the ITU course **Introduction to Security 2026**. The student wants Claude to act as their **lexicon**: they ask questions about the pensum and Claude answers from this repo, citing where a topic is taught (lecture + slide) and where to read it (textbook §).
@@ -78,3 +80,7 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 - Done (2026-12-21): textbook split, all lectures indexed, glossary, coverage map.
 - Not done: past-exam analysis (map each exam question to lecture/book section, find recurring topics). The student said "for now" lectures only, so ask before starting it.
 - Git: the repo was empty, so `claude/project-thread-e8wox3` is the default branch.
+
+## Changelog
+
+- 2026-12-21: Repo created. Textbook split into `book/`, lecture PDFs extracted, 13 lectures indexed (one subagent each), `GLOSSARY.md`, `book/COVERAGE.md`, `README.md`, `CLAUDE.md`, this file and `tools/` added. Rule added: keep this file up to date.

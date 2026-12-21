@@ -2,6 +2,8 @@
 
 **New session? Read [SESSION_CONTEXT.md](SESSION_CONTEXT.md) first**: what this repo is, its sources and layout, how it was built (`tools/`), and what is left to do.
 
+**Standing rule from the student: keep SESSION_CONTEXT.md up to date.** Any session that changes this repo (new files, new indexes, exam analysis, changed layout or scripts, finished or new next steps) must update SESSION_CONTEXT.md in the same commit: fix the affected sections, bump the "Last updated" line, and add a line to its Changelog. Do not commit repo changes without it.
+
 The student studies ITU "Introduction to Security 2026" and asks questions about the pensum. Answer from this repo, cite where it is taught and where to read it.
 
 Lookup order:
