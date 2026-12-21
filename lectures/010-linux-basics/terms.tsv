@@ -1,0 +1,34 @@
+shell	A command-line program (e.g. bash, sh) that reads commands and runs programs.	-	-
+bash	The Bourne-Again SHell, the default shell on most Linux systems and used throughout the course labs.	-	-
+terminal	The text window/program in which a shell runs.	-	-
+man	Command that shows the manual page for a program, e.g. man chmod.	-	-
+pwd	Prints the current working directory.	-	-
+cd	Changes the current working directory.	-	-
+ls	Lists directory contents; -l long format with permissions, -a hidden files, -h human-readable sizes, -t sort by time.	-	-
+mkdir	Creates directories; -p creates nested parent directories in one go.	-	-
+touch	Creates an empty file or updates a file's modification time.	-	-
+cp	Copies files; several sources can be copied into one target directory in a single command.	-	-
+absolute path	A path starting at the filesystem root /, e.g. /tmp/missing.	-	-
+relative path	A path interpreted from the current directory, e.g. ./semester or ../answers.	-	-
+hidden file	A file whose name starts with a dot; shown by ls only with -a.	-	-
+permission bits	Nine r/w/x flags for owner, group and other that control access to a Unix file or directory.	-	-
+chmod	Command that changes a file's permission bits, symbolically (chmod +x f) or in octal (chmod 755 f).	-	-
+octal permissions	Numeric permission notation with r=4, w=2, x=1 per class, e.g. 644 = rw-r--r--.	-	-
+execute bit	The x permission; on a file it allows running it directly, on a directory it allows traversing (searching) it.	-	-
+shebang	The first line #!/path/to/interpreter of a script, telling the kernel which interpreter runs the file when executed.	-	-
+interpreter	A program (e.g. sh, python) that reads and executes a script; running sh script needs only read permission.	-	-
+single quotes	Bash quoting where everything is literal, needed to write strings containing ! such as #!/bin/sh.	-	-
+pipe	The | operator, sending one program's standard output to the next program's standard input.	-	-
+output redirection	The > (overwrite) and >> (append) operators, writing a program's output to a file.	-	-
+grep	Searches text for lines matching a pattern; -c counts matching lines.	-	-
+wc	Counts lines, words and bytes; wc -l counts lines.	-	-
+cat	Prints (concatenates) file contents to standard output.	-	-
+vim	A powerful modal command-line text editor; :q! quits without saving.	-	-
+nano	A simple command-line text editor.	-	-
+root	The Unix superuser account with unrestricted privileges; running services as root violates least privilege.	-	§1.6, §3.1
+least privilege	Giving a program or user only the privileges it needs, so a compromise does less damage.	-	§1.6
+privileged port	A port below 1024 that only a root process can listen on.	-	§30.2
+Kali Linux	A Linux distribution packed with security/pentest tools, used in the course labs.	-	-
+WSL2	Windows Subsystem for Linux 2, a way to run a real Linux shell on Windows.	-	-
+/tmp	World-writable directory for temporary files.	-	-
+/usr/share/dict/words	A system word list file, used for the grep/wc data-wrangling exercise.	-	-

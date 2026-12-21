@@ -1,0 +1,60 @@
+Symmetric encryption	Encryption where the same secret key is used to encrypt and decrypt.	lecture3 s.7	§5.5
+Asymmetric (public-key) encryption	Encryption with a public key for encryption and a different private key for decryption (k ≠ k').	lecture3 s.5	§5.5
+KeyGen	Algorithm that generates a random secret key k.	lecture3 s.5	§6.3
+Correctness (encryption)	Requirement that decryption with the right key returns the plaintext: D(E(m,k),k) = m.	lecture3 s.7	§6.4
+Kerckhoffs' principle	A cryptosystem must stay secure even if everything except the key (including the algorithm) is public.	quiz Q2	§5.8
+Confidentiality	Property that adversaries cannot read the protected data.	lecture3 s.6-7	§5.6
+Integrity	Property that adversaries cannot modify data without being detected.	lecture3 s.36	§5.6
+Authenticity	Property that the receiver can determine who created a message.	lecture3 s.44	§5.6
+Caesar cipher	Shift every letter of the alphabet by a fixed amount (key = shift); only 25 non-trivial keys.	lecture3 s.8-10	§5.2
+Brute-force attack	Trying every possible key until intelligible plaintext appears.	lecture3 s.11-12	§6.5
+Cryptanalysis	Attacking a cipher by exploiting its structure and knowledge of plaintext characteristics or plaintext/ciphertext pairs.	-	-
+Key space	The set of all possible keys; its size bounds the cost of brute force (Caesar 26, substitution 26!).	lecture3 s.11-14	-
+Mono-alphabetic substitution	Cipher that replaces each letter by its image under a fixed random permutation of the alphabet (26! keys).	lecture3 s.13-15	-
+Frequency analysis	Breaking substitution ciphers by matching ciphertext symbol frequencies to language letter frequencies.	lecture3 s.15	-
+XOR	Bitwise exclusive-or; x ⊕ x = 0 and x ⊕ 0 = x, so XORing twice with the same key undoes it.	lecture3 s.16-17	§6.2
+One-time pad (Vernam cipher)	Encryption c = m ⊕ k with a uniformly random key as long as the message, used only once.	lecture3 s.16-18	§6.3
+Perfect secrecy	Ciphertext reveals nothing about the plaintext since every plaintext is reachable by some key (information-theoretic security).	lecture3 s.18	§6.3
+Key reuse (two-time pad)	Reusing an OTP/CTR keystream gives c ⊕ c' = m ⊕ m', leaking plaintext information.	lecture3 s.18	§6.3
+Block cipher	Keyed permutation mapping an n-bit block to an n-bit block, invertible with the key.	lecture3 s.19, 32	§6.4
+Pseudorandom permutation (PRP)	Permutation family that cannot be efficiently distinguished from a truly random permutation without the key.	lecture3 s.19, 30	§6.5
+Confusion	Design principle making the relation between key and ciphertext as complicated as possible (provided by S-boxes).	lecture3 s.20, 30	-
+Diffusion	Design principle that flipping one plaintext bit flips about half of the ciphertext bits (provided by ShiftRows/MixColumns).	lecture3 s.21, 30	-
+AES	Advanced Encryption Standard: 128-bit block cipher with 128/192/256-bit keys and 10/12/14 rounds.	lecture3 s.22-30	§6.4
+AES state	The 128-bit block arranged as a 4x4 byte matrix, filled column by column.	lecture3 s.24	-
+Round key / key schedule	Expansion of the AES key into round keys K0..K10 (44 32-bit words for AES-128).	lecture3 s.24-25, 29	-
+S-box (SubBytes)	Nonlinear, bijective byte-substitution lookup table applied to every state byte; gives confusion.	lecture3 s.26	-
+ShiftRows	AES step that cyclically shifts row i of the state left by i bytes (linear permutation).	lecture3 s.27	-
+MixColumns	AES step mixing the 4 bytes of each column by a fixed matrix over GF(2^8); omitted in the last round.	lecture3 s.28	-
+AddRoundKey	AES step XORing the state with the round key; the only key-dependent step.	lecture3 s.29	-
+Mode of operation	Method for using a block cipher to encrypt messages longer than one block.	lecture3 s.32	§6.6
+ECB mode	Electronic Codebook: each block encrypted independently, C_i = E_K(M_i); deterministic and leaks equal blocks.	-	§6.6
+CBC mode	Cipher Block Chaining: C_i = E_K(M_i ⊕ C_{i-1}) with C_0 = random IV; needs padding, sequential encryption.	lecture3 s.33-34	§6.6
+CTR mode	Counter mode: C_i = E_K(IV‖i) ⊕ M_i; block cipher used as keystream generator, parallelizable, no padding.	-	§6.6
+Initialization vector (IV)	Fresh random/unique value per encryption so that equal plaintexts encrypt differently.	lecture3 s.32-33	§6.6
+Nonce	Number used once; per-message unique value (CTR's IV, AEAD input n).	lecture3 s.35	§6.6
+IV reuse	Repeating an IV makes encryption deterministic; in CBC leaks common prefixes, in CTR equals OTP key reuse.	-	§6.9
+Padding (PKCS#7)	Filling the last block to a full block length with N bytes of value N so it can be removed unambiguously.	lecture3 s.22	§6.8
+Stream cipher	Cipher that XORs the plaintext with a pseudorandom keystream generated from the key.	-	§9.5
+Malleability	Ability to change a ciphertext so the plaintext changes predictably without detection (e.g. CBC bit flipping).	lecture3 s.34	§6.6
+Hash function	Function mapping arbitrary-length input to a fixed-size digest.	lecture3 s.38	§7.1
+Pre-image resistance (one-way)	Given h = H(m) it is infeasible to find any m with H(m) = h.	lecture3 s.39	§7.2
+Second pre-image resistance	Given m1 it is infeasible to find m2 ≠ m1 with H(m1) = H(m2).	lecture3 s.39	§7.2
+Collision resistance	It is infeasible to find any m1 ≠ m2 with H(m1) = H(m2); implies second pre-image resistance.	lecture3 s.39	§7.2
+Birthday bound	About 2^(n/2) random messages suffice to find a collision of an n-bit hash.	-	-
+SHA-1 / SHA-2 / SHA-3	Hash families: SHA-1 broken (2017), SHA-2 and SHA-3 currently considered secure.	lecture3 s.48	§7.3
+Password hashing	Storing H(password) instead of the password so a leaked database does not reveal passwords directly.	lecture3 s.40-42	§14.7
+Salt	Random per-user value stored with the hash, H(password|salt), making precomputation and amortised guessing impractical.	lecture3 s.43	§14.8
+MAC	Message Authentication Code: keyed tag = mac(m,k) verified by ver(tag,m,k), giving integrity and authenticity but no confidentiality.	lecture3 s.44-45	§8.2
+Tag	The output of a MAC (or AEAD) sent with the message for verification.	lecture3 s.35, 45	§8.2
+HMAC	Hash-based MAC: H((K⊕opad) ‖ H((K⊕ipad) ‖ M)).	lecture3 s.46-47	§8.5
+Time-based token (TOTP)	One-time login code computed as HMAC of a shared user secret and the current time; requires synchronised clocks.	lecture3 s.48	-
+Authenticated encryption	Scheme giving confidentiality and integrity at once, e.g. by combining encryption with a MAC.	lecture3 s.49-50	§8.7
+Encrypt-then-MAC	Encrypt the message, then MAC the ciphertext; preferred because it gives ciphertext integrity.	lecture3 s.50	§8.7
+MAC-then-Encrypt	MAC the plaintext then encrypt message and tag; vulnerable to padding-oracle/side-channel attacks.	lecture3 s.50	§8.7
+AEAD	Authenticated Encryption with Associated Data: Seal(k,n,m,a)->(c,tag), Open returns m or FAIL; a is authenticated but not encrypted.	lecture3 s.35, 49	§8.8
+AES-GCM	AEAD mode built on AES in counter mode plus a polynomial MAC; nonce reuse breaks confidentiality and integrity.	lecture3 s.49	§8.8
+ChaCha20-Poly1305	AEAD scheme combining the ChaCha20 stream cipher with the Poly1305 MAC.	lecture3 s.49	-
+Replay attack	Re-sending a previously captured valid (encrypted/authenticated) message; not prevented by AEAD alone.	lecture3 s.49	§5.9
+Key commitment	AEAD property that a ciphertext can only be decrypted validly under one key.	-	-
+Nonce misuse resistance	AEAD property keeping security even when nonces are repeated (e.g. AES-GCM-SIV).	-	-

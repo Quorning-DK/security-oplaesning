@@ -1,0 +1,12 @@
+digital forensics	Collecting, preserving and analysing digital evidence so that it is reliable and could hold up in a legal or disciplinary process.	-	-
+incident response	The organised process of preparing for, detecting, containing, eradicating and recovering from a security incident, and then learning from it.	-	-
+forensic image	A bit-for-bit copy of a storage medium, including unallocated and slack space; analysis is done on the image, not the original.	-	-
+write blocker	A hardware or software device that lets you read a storage medium while preventing any writes to it, so the evidence is not changed.	-	-
+chain of custody	A documented record of who handled a piece of evidence, when, and what they did with it.	-	-
+evidence hashing	Computing a cryptographic hash of the evidence/image at acquisition and later, to prove its integrity.	-	§7.2
+file carving	Recovering files from raw data (e.g. unallocated space) by looking for file headers and footers instead of file-system metadata.	-	-
+MAC times	File timestamps for Modified, Accessed and Changed/Created, used to build a timeline of events.	-	-
+BadUSB	A USB device whose firmware pretends to be another device (e.g. a keyboard) so it can inject commands when plugged in.	-	-
+logging	Recording events on servers and hosts; it is not real-time, but it is a key source of evidence after an incident.	-	§36.4
+malware	Malicious software such as viruses and worms, which a suspicious USB stick may carry.	-	§38.1
+Kali Linux	A Linux distribution for security testing; the course VM where students run the forensics tools.	-	-

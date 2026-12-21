@@ -1,0 +1,60 @@
+Diamond Model of Intrusion Analysis	Framework stating that an adversary deploys a capability over infrastructure against a victim; four core features linked by technical and socio-political axes.	fw26 s.5	-
+Adversary (Diamond)	Entity (person, group, organisation) conducting the activity with the goal of compromising the system; identity usually inferred from indicators, tactics and targets.	fw26 s.6	-
+Adversary operator	The actual entity carrying out the intrusion activity.	fw26 s.7	-
+Adversary customer	The entity that benefits from the result of the compromise (may differ from the operator, e.g. a state using hacktivists).	fw26 s.7	-
+Adversary activity cluster	Groups of adversaries commonly acting together, e.g. state-sponsored groups.	fw26 s.7	-
+Victim (Diamond)	Target of the adversary, described by its victim persona (who), victim assets (what) and victim susceptibilities (weaknesses).	fw26 s.8	-
+Victim of opportunity vs. victim of interest	Victim hit because it happened to be vulnerable vs. victim deliberately chosen by the adversary.	fw26 s.8-9	-
+Victim susceptibilities	All vulnerabilities and exposures through which the victim can be attacked.	fw26 s.8	-
+Socio-political relationship	Adversary–victim relationship (enduring or fleeting) that determines how persistently the adversary will target the victim.	fw26 s.9	-
+Cyber victimology	Studying victim characteristics to understand the attacker, also useful for attribution.	fw26 s.9	-
+Capability (Diamond)	Tools, malware and exploitable vulnerabilities the adversary can use, i.e. what the attacker can do.	fw26 s.10	-
+Capability capacity	What the attacker can achieve with a specific capability (e.g. forged access card gives access to most offices).	fw26 s.10	-
+Adversary arsenal	The full set of capabilities an adversary possesses.	fw26 s.10	-
+Infrastructure (Diamond)	Structures the attacker uses to deliver capabilities: IP addresses, domains, accounts, devices.	fw26 s.11	-
+Type 1 / Type 2 infrastructure	Infrastructure owned or controlled by the adversary (Type 1) vs. an intermediary, possibly unknowing, used by it (Type 2).	fw26 s.11	-
+Pivoting	Using knowledge about one Diamond vertex (or IoC) to discover information about the other vertices.	fw26 s.12; s.71	-
+Activity group	Set of individual intrusion events grouped by shared features (same infrastructure, victim type, technique).	fw26 s.5, s.12	-
+Victim/capability/infrastructure/adversary-centered analysis	Starting an investigation from one Diamond vertex: victim systems, malware/tools, known adversary infrastructure, or threat-intel reports about an attacker.	fw26 s.13-16	-
+Honeypot	Decoy system that lures attackers so data about their activity can be collected (victim-centered approach; D3FEND Deceive).	fw26 s.13	-
+MITRE ATT&CK	Globally accessible knowledge base of adversary tactics and techniques based on real-world observations (Enterprise, Mobile, ICS matrices).	fw26 s.22	-
+Tactic (ATT&CK)	The adversary's goal, the reason for performing an action; Enterprise has 14, unordered.	fw26 s.23	-
+Technique (ATT&CK)	How an adversary achieves a tactic, identified as T####.	fw26 s.23	-
+Sub-technique (ATT&CK)	More specific version of a technique, identified as T####.###, e.g. T1566.002 Spearphishing Link.	fw26 s.23	-
+Procedure (ATT&CK)	Concrete implementation of a technique by a specific actor or tool.	fw26 s.23	-
+Reconnaissance	ATT&CK tactic: gathering information to plan the attack, e.g. T1589.003 Employee Names.	fw26 s.24	-
+Resource Development	ATT&CK tactic: acquiring resources such as compromised domains (T1584.001).	fw26 s.25	-
+Initial Access	ATT&CK tactic: getting a first foothold, e.g. T1566 Phishing (.001 attachment, .002 link).	fw26 s.26	§1.2
+Execution	ATT&CK tactic: running attacker-controlled code, e.g. T1204.002 User Execution: Malicious File.	fw26 s.27	§38.1
+Persistence	ATT&CK tactic: maintaining the foothold, e.g. T1078.004 Valid Accounts: Cloud Accounts.	fw26 s.28	-
+Privilege Escalation	ATT&CK tactic: gaining higher privileges, e.g. T1098.003 Additional Cloud Roles exploiting least-privilege violations.	fw26 s.29	§1.6
+Defense Evasion	ATT&CK tactic: avoiding detection, e.g. T1562.008 Disable or Modify Cloud Logs, T1036 Masquerading.	fw26 s.30	§38.3
+Credential Access	ATT&CK tactic: obtaining credentials, e.g. T1552.001 Credentials in Files, T1555 Credentials from Web Browsers.	fw26 s.31	§14.3
+Discovery	ATT&CK tactic: learning the target environment, e.g. T1087.004 Account Discovery: Cloud Account.	fw26 s.32	-
+Lateral Movement	ATT&CK tactic: moving through the environment to reach relevant assets, e.g. T1534 Internal Spearphishing.	fw26 s.33	-
+Collection	ATT&CK tactic: gathering data of interest, e.g. T1114.002 Remote Email Collection.	fw26 s.34	-
+Command and Control	ATT&CK tactic: communication from compromised hosts back to the attacker, e.g. T1219.002 Remote Desktop Software.	fw26 s.35	-
+Exfiltration	ATT&CK tactic: moving stolen data out, e.g. T1567.002 Exfiltration to Cloud Storage, T1041 over C2 channel.	fw26 s.36	-
+Impact	ATT&CK tactic: fulfilling the objective, e.g. T1657 Financial Theft, T1486 Data Encrypted for Impact.	fw26 s.37	-
+ATT&CK mitigation / data source	Per-technique countermeasures (M####, e.g. M1021 Restrict Web-Based Content) and detection sources (DS####, e.g. DS0015 Network Traffic).	fw26 s.45	-
+D3FEND	MITRE defensive counterpart to ATT&CK: Model, Harden, Detect, Isolate, Deceive, Evict, Restore.	fw26 s.46	-
+Cyber kill chain (CKC)	Sequential attack model (reconnaissance, weaponisation, delivery, exploitation, installation, C2, actions on objectives) used to structure activity threads.	fw26 s.24-37, s.61-62	-
+Digital forensics	Examination of digital evidence, here related to cyberattacks: detection, root-cause analysis, evidence for attribution and law enforcement.	fw26 s.49-50	-
+Chain of custody	Documented record of who handled evidence and how, so it stays admissible and trustworthy.	fw26 s.50, s.73	-
+Indicator of compromise (IoC)	Technical artifact or observable suggesting an attack is imminent, underway or has occurred (NIST), e.g. IP addresses, file hashes, commands.	fw26 s.51	§36.10
+Forensic data sources	Network, email, host, mobile, cloud, cyber-physical and online sources of evidence, each with typical artifacts and challenges.	fw26 s.52-58	§36.2-36.4
+Volatility (tool)	Open-source framework for memory (RAM) forensics.	fw26 s.59	-
+Autopsy	Open-source disk and file-system forensics tool built on The Sleuth Kit.	fw26 s.59	-
+Wireshark	Network packet capture and protocol analysis tool.	fw26 s.59	-
+EDR (endpoint detection and response)	Integrated solution that monitors endpoints, detects threats and supports response.	fw26 s.59	-
+Order of volatility	Consideration of how fast data changes (live connections, RAM vs. disk) when deciding what to collect first.	fw26 s.70	-
+Forensic image / integrity check	Bit-level copy of storage or memory whose integrity is shown by comparing hash values of original and copy.	fw26 s.70	§7.2
+Digital investigation process	Collection (protect, acquire, ensure) then interpretation (recover, navigate, identify/extract, analyse) then report.	fw26 s.69-73	-
+Timeline analysis	Ordering events from multiple sources by time to reconstruct how an attack unfolded.	fw26 s.40-42, s.65-67, s.72	-
+Anti-forensics	Attacker methods to avoid detection or attribution: secure deletion, log manipulation, system-time tampering.	fw26 s.74	-
+Intrusion detection system (NIDS/HIDS)	System detecting attacks during or shortly after execution, deployed on the network (NIDS) or on hosts (HIDS).	fw26 s.75	§36.1-36.3
+Rule-based detection	Detection from concrete specifications: known malicious indicators, known malicious behaviour, or deviations from accepted behaviour.	fw26 s.76	§36.7, §36.9, §36.10
+Anomaly-based detection	Detection by training a system to recognise unusual behaviour; quality depends on training data and model.	fw26 s.76	§36.8
+False positive / false negative	Alert without an attack (causes alert fatigue, cry-wolf effect) vs. attack that goes undetected.	fw26 s.76	§36.5
+Incident response	Process: triage, contain, analyse, remediate, recover, plus notifying stakeholders (possibly legally required, e.g. GDPR).	fw26 s.77	§1.4
+Containment vs. remediation	Isolating the threat to stop further damage vs. removing the threat from the system.	fw26 s.77	-

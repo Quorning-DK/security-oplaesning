@@ -1,0 +1,56 @@
+Cybersecurity	The protection of computer systems against an adversary.	intro26 s.20-22	§1.1
+Adversary	The party that tries to violate a system's security goals, characterised by its motivation, access, resources and capability.	intro26 s.22-27	§1.1
+Threat model	A model of who the attacker is, what they want and what resources and capabilities they have.	intro26 s.3, s.23	§1.1
+Vandals	Adversaries attacking for fun or notoriety with typically modest resources.	intro26 s.24	§1.1
+Activists (hacktivists)	Politically motivated adversaries, e.g. pro-Russian groups running DDoS attacks against Danish organisations.	intro26 s.25, s.32	§1.1
+Criminals	Financially motivated adversaries, e.g. ransomware gangs and fraudsters.	intro26 s.26, s.32	§1.1
+State adversary	Nation-state or state-sponsored attackers with the largest resources, e.g. for espionage or sabotage (Stuxnet).	intro26 s.27, s.56	§1.1
+Initial access vector	The way an attacker first gets into a system; the top vector in 2025 was exploits of (public-facing) software.	intro26 s.28-30	-
+Phishing	Tricking a victim into revealing credentials or personal information, e.g. via a fake website, email or voice call.	intro26 s.28-30	ch.23 (23.3), §14.1
+Valid credentials / valid accounts	Initial access by logging in with stolen or leaked legitimate credentials.	intro26 s.28-30	§14.1
+SAMSIK threat assessment	The Danish Resilience Agency's 2025 rating: espionage and crime VERY HIGH, activism HIGH, destructive MEDIUM, terrorism NONE.	intro26 s.32	-
+Security assumption	Something taken to be true for the system to be secure; each assumption is a potential vulnerability.	intro26 s.33-38	§1.1
+Stuxnet	State-made malware that sabotaged Iranian centrifuges by crossing an air gap, showing a technical boundary assumption failing.	intro26 s.35-36	-
+Security goals	The properties a system should guarantee, most basically confidentiality, integrity and availability.	intro26 s.39-44	§5.6
+CIA triad	Confidentiality, Integrity and Availability, the three core security goals.	intro26 s.40-42	§5.6 (A = authenticity there)
+Confidentiality	Preventing unauthorised parties from reading data.	intro26 s.40	§5.6
+Integrity	Preventing undetected unauthorised modification of data.	intro26 s.41	§5.6
+Availability	Ensuring the system and data are accessible to legitimate users when needed.	intro26 s.42	§34.1
+Eavesdropping	A passive attack in which the adversary reads communication, violating confidentiality.	intro26 s.40	§5.4
+Man-in-the-middle	An active attacker who sits between two parties and can read and modify their communication.	intro26 s.40	§13.1
+Masquerading	Pretending to be another party (spoofing identity), an attack on integrity/authenticity.	intro26 s.41	-
+Message tampering	Modifying a message in transit, e.g. Phelippes adding a forged postscript to the Babington letter in 1586.	intro26 s.41	§5.4
+Replay attack	Re-sending a previously captured valid message to repeat its effect.	intro26 s.41	§5.9
+Denial of Service (DoS)	An attack that makes a service unavailable to legitimate users.	intro26 s.42	§34.1
+Distributed DoS (DDoS)	A DoS attack launched from many machines at once, e.g. a botnet.	intro26 s.42	§34.4
+Authentication	Verifying the identity of a party or the origin of a message.	intro26 s.44	§5.6, §14.10
+Access control	Restricting which subjects may perform which operations on which objects.	intro26 s.44, s.52	§1.8
+Privacy	Protecting individuals' control over information about themselves.	intro26 s.44	§39.1
+Non-repudiation	Inability of a party to deny having performed an action or sent a message, typically achieved with digital signatures.	intro26 s.44	§12.1
+Accountability	Being able to trace actions uniquely to the responsible entity.	intro26 s.44	-
+Verifiability	Being able to check that a system or process behaved correctly.	intro26 s.44	-
+No perfect security	The defender must stop all attacks while the attacker needs only one, so security is measured in the resources required of the adversary.	intro26 s.45	§1.3
+Security is economics	The cost of a defence should be proportional to the expected cost of the attack; attackers go for the weakest link.	intro26 s.45	§1.3
+Economy of mechanism	Keep the design as simple as possible, because complex designs yield complex failure analysis.	intro26 s.47	§1.12 (KISS)
+Open design	The security of a system should not depend on the secrecy of its protection mechanisms.	intro26 s.48	§1.9
+Kerckhoffs' principle	A cryptosystem should stay secure even if everything except the key is public.	intro26 s.48	§1.9, §5.8
+Shannon's maxim	The adversary knows the system.	intro26 s.48	§1.9
+Security through obscurity	Relying on the secrecy of a design or code for security, which is brittle and discouraged.	intro26 s.48	§1.9
+Minimum exposure	Minimise the attack surface: turn off unneeded interfaces and limit information and the window of opportunity.	intro26 s.49	-
+Attack surface	The set of reachable points (interfaces, services, code) through which an adversary can attack a system.	intro26 s.49	-
+Least privilege	Every component should operate with the smallest set of privileges necessary for its task.	intro26 s.50	§1.6
+Fail-safe defaults	The system should start in, and on failure return to, a secure state, e.g. default-deny.	intro26 s.51	§1.10
+Allowlist (whitelist)	Default-deny: only explicitly permitted items are allowed, an application of fail-safe defaults.	intro26 s.51	§35.2
+Denylist (blacklist)	Default-allow: everything is permitted except explicitly forbidden items; not fail-safe.	intro26 s.51	§35.2
+Complete mediation	Every access to every object must be checked and controlled.	intro26 s.52	§1.8
+Reference monitor	A single, unbypassable point through which all access requests pass and are checked.	-	§1.8
+TOCTTOU	Time-of-check-to-time-of-use race, where state changes between the access check and its use; a failure of complete mediation.	-	§1.13
+No single point of failure	Build redundant security mechanisms so that one failure does not break security.	intro26 s.53	§1.5
+Defence in depth	Layering multiple independent defences so an attacker must breach all of them.	intro26 s.53	§1.5
+Separation of duties	Splitting privilege so that no single party can perform a sensitive action alone.	intro26 s.53	§1.7
+Psychological acceptability	Security mechanisms must be usable, or users will circumvent them.	intro26 s.54	§1.2
+Human factors	Security must account for people, who make mistakes, prefer convenience and can be socially engineered.	intro26 s.37-38, s.54	§1.2
+Trusted Computing Base (TCB)	The part of a system that must work correctly for the security goals to hold; it should be small, unbypassable, tamper-resistant and verifiable.	-	§1.12
+Detect if you can't prevent	If an attack cannot be prevented, at least detect it and be able to respond and recover.	-	§1.4
+Two-factor authentication	Combining two different kinds of authenticator (e.g. password + phone) so that one compromised factor is not enough.	-	§14.3, §14.10
+DRM	Digital rights management; a hard case for open design because the adversary owns the device (Sony rootkit 2005).	intro26 s.48	-

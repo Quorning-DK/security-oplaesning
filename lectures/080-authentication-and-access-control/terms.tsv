@@ -1,0 +1,55 @@
+Authentication	Verifying a claim of identity (of a user, server, document or human-ness).	aac24 s.6	§14.10
+Identification	Presenting a claimed identity (e.g. a user ID) to the system, before it is verified.	-	-
+Access control	Process by which use of system resources is regulated according to a security policy.	aac24 s.27	§35.2
+Authorisation	Deciding what an authenticated subject is allowed to do, based on an authorization database.	aac24 s.4	-
+Auditing	Independent review and recording of system activity, covering both authentication and access control.	aac24 s.4	-
+Knowledge factor	Something you know, e.g. password, PIN or key.	aac24 s.6	§14.1
+Possession factor	Something you have, e.g. smartcard or hardware token.	aac24 s.6	§14.10
+Inherence factor	Something you are (or do), e.g. fingerprint, iris or typing dynamics.	aac24 s.20	-
+Multi-factor authentication (MFA)	Authentication combining factors from different categories; two items of the same category do not count.	aac24 s.24	§14.3
+Guessing attack	Trying many candidate passwords against a login (online) or a stolen hash (offline).	aac24 s.8	§14.4
+Snooping	Observing a user entering a password, e.g. shoulder-surfing.	aac24 s.9	-
+Spoofing	Impersonating a legitimate login page or system to trick the user into revealing credentials (phishing).	aac24 s.10	§14.1
+Sniffing	Eavesdropping on network traffic to capture credentials sent in clear.	aac24 s.11	§14.2
+Server breach	Compromise of the server's password database, exposing stored credentials.	aac24 s.12	§14.6
+Rate limiting	Limiting the number of failed login attempts to slow online guessing; ineffective against untargeted attacks.	aac24 s.14	§14.5
+Password hashing	Storing a salted slow hash of the password instead of the password itself.	aac24 s.14	§14.8
+Salt	Random per-user value hashed with the password to defeat precomputed and amortized guessing.	-	§14.8
+Password wallet	Password manager storing many strong random passwords behind one master password.	aac24 s.14	-
+Passkey (WebAuthn/FIDO2)	Public-key credential: the authenticator, unlocked locally by PIN/biometric, signs a server challenge; the server stores only the public key.	aac24 s.17	§12.1
+Challenge-response	Protocol where the verifier sends a fresh challenge and the prover answers with a value only the secret holder can compute.	aac24 s.17	§14.2
+Cookie-based authentication	After login the server sets a session-id cookie that the browser sends with each request; the server stores session data or encrypts the id.	aac24 s.19	§20.4
+Fingerprint minutiae	Distinguishing fingerprint features used for matching: ridge endings and ridge bifurcations.	aac24 s.23	-
+Loop / arch / whorl	The three basic fingerprint patterns (about 60% / 5% / 35%).	aac24 s.22	-
+Static vs dynamic biometrics	Stallings splits inherence into what you are (fingerprint, face) and what you do (voice, handwriting, typing rhythm).	-	-
+Assurance level	NIST SP 800-63 degree of confidence (levels 1-4) that the credential user is the identity claimed.	-	-
+Relying party	Entity that uses the verifier's authenticated assertion to make access decisions (NIST model).	-	-
+Security policy	Set of rules subject-modality-operation-resource stating what is permitted, forbidden or obligatory.	aac24 s.28	§35.2
+Policy inconsistency	Contradiction where a policy both permits and forbids the same action: can(x) AND cannot(x).	aac24 s.29	-
+Discretionary Access Control (DAC)	Model where the owner of a resource decides and can pass on permissions (e.g. Unix chmod/chown).	aac24 s.32	-
+Mandatory Access Control (MAC)	Model where the system enforces label/clearance rules that users cannot override; default deny.	aac24 s.39	-
+Role-Based Access Control (RBAC)	Model where permissions are assigned to roles and users get permissions by being assigned roles.	aac24 s.43	-
+Attribute-Based Access Control (ABAC)	Model where decisions are rules over subject, object and environment attributes; dynamic and fine-grained.	aac24 s.45	-
+Subject / object / access right	Active entity (user, process) / protected resource (file, memory) / operation allowed (read, write, execute, ...).	aac24 s.28	§35.2
+chmod / chown	Unix commands to change a file's permission bits / owner, the DAC mechanism.	aac24 s.32	-
+SetUID / SetGID	Unix bits making an executable run with the file owner's / group's effective ID; root SetUID programs are high-risk.	aac24 s.34	-
+Sticky bit	On a directory, only a file's owner may rename or delete files in it (used for /tmp).	-	-
+Superuser (root)	Unix user ID exempt from normal file access control checks.	-	-
+Access Control Matrix (ACM)	Matrix with subjects as rows and objects as columns; entry ACM[s,o] holds s's rights on o.	aac24 s.35	§35.2
+Access Control List (ACL)	Per-object list of subjects and their rights (a column of the ACM).	aac24 s.37	-
+Capability list	Per-subject list of objects and rights (a row of the ACM); tickets must be unforgeable.	aac24 s.37	-
+Authorization table	Table of (subject, access mode, object) triples; sorted by subject gives capabilities, by object gives ACLs.	-	-
+Protection domain	Set of objects with access rights to them; a row of the ACM, possibly narrower than a user's full rights.	-	-
+Reference monitor	Mechanism mediating every access to objects; must be unbypassable, tamper-resistant and verifiable.	aac24 s.4	§35.5
+Complete mediation	Principle that every access to every object must be checked.	-	§1.8
+Least privilege	Give each subject only the privileges it needs to do its job.	aac24 s.43	§1.6
+Fail-safe default / default deny	Everything not explicitly permitted is denied.	aac24 s.39	§1.10
+Bell-LaPadula	MAC confidentiality model: no read up (simple security) and no write down (*-property).	aac24 s.40	-
+Biba	MAC integrity model, the dual of BLP: no read down and no write up (read up, write down).	aac24 s.41	-
+Security label / clearance	Classification of an object's sensitivity / a subject's level of trust, compared in MAC.	aac24 s.40	-
+SELinux / AppArmor	Linux MAC implementations whose policies users and applications cannot change.	aac24 s.39	-
+Role hierarchy (RBAC1)	Roles inherit the permissions of junior roles.	aac24 s.43	-
+RBAC constraints (RBAC2)	Restrictions on role assignment: mutually exclusive roles, cardinality and prerequisite roles.	-	§1.7
+Mutually exclusive roles	A user may hold only one of a set of roles (static or per session), enforcing separation of duty.	-	§1.7
+Environment attributes	ABAC context attributes such as time, location or network (e.g. Intranet, Danmark).	aac24 s.45	-
+Role explosion	RBAC problem where many attribute combinations need many roles; ABAC avoids it.	-	-

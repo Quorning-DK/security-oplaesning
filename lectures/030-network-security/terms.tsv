@@ -1,0 +1,60 @@
+Confidentiality	Preventing unauthorised access to information.	netsec s.5	§5.6
+Integrity	Preventing unauthorised altering of information.	netsec s.5	§5.6
+Availability	Ensuring the system remains available for authorised uses; the goal broken by DoS.	netsec s.5	§34.1
+Dolev-Yao model	Adversary with complete control of the network who can intercept, replay, transform, insert and delete messages but cannot guess secrets.	netsec s.18-19	§25.6
+Off-path adversary	Attacker who can neither read nor modify packets on a connection but can still send spoofed packets.	-	§25.6
+On-path adversary	Attacker who can read but not modify or block packets, so must race legitimate replies.	-	§25.6
+In-path adversary (MITM)	Attacker who can read, modify and block packets; a man-in-the-middle.	netsec s.17	§25.6
+Omission failure	Channel failure where messages are dropped or lost.	netsec s.15	-
+Byzantine failure	Arbitrary channel failure, e.g. corrupted, duplicated or altered messages.	netsec s.15	-
+OSI model	Seven-layer reference model (physical, data link, network, transport, session, presentation, application).	netsec s.20	§25.2
+Encapsulation (headers)	Each layer prepends its own header to the message from the layer above and strips it on receipt.	netsec s.21	§25.3
+Physical layer	Layer 1; transmits raw bits over a physical link, usually broadcast and with no guarantees.	netsec s.25	§25.2
+Hub	Simple repeater that rebroadcasts every frame to all ports, enabling eavesdropping.	netsec s.25	§26.2
+Promiscuous mode	NIC mode that receives all frames, not just those addressed to it (packet sniffing).	-	§26.2
+Data-link layer	Layer 2; transmits frames between hosts on one physical link using MAC addresses and CRC checksums.	netsec s.30	§25.2
+MAC address	48-bit layer-2 hardware address, e.g. ca:fe:f0:0d:be:ef; ff:ff:ff:ff:ff:ff is broadcast.	netsec s.30	§25.4
+Ethernet frame (802.3)	Layer-2 unit with preamble, destination and source MAC, payload up to 1500 bytes and a 32-bit CRC FCS.	netsec s.31	-
+CRC / Frame Check Sequence	32-bit cyclic redundancy checksum that detects accidental errors but is not cryptographic, so an attacker can tamper undetected.	netsec s.31-33	-
+Switch	Layer-2 device that learns which MAC is on which port and forwards frames only there.	netsec s.30	§26.5
+MAC flooding	Sending frames with many fake source MACs so the switch table overflows and the switch broadcasts all frames.	netsec s.34-35	-
+MAC spoofing	Sending frames with a forged source MAC address.	netsec s.33	§26.2
+IP (IPv4)	Layer-3 best-effort protocol routing packets between networks using 32-bit IP addresses.	netsec s.37	§25.4
+Best-effort delivery	Delivery without guarantees: packets may be lost, duplicated, corrupted or reordered.	netsec s.37	§25.5
+MTU / fragmentation	Maximum transmission unit of a link; larger IPv4 packets are split into fragments.	netsec s.38	-
+IP fragmentation attack	Remote DoS abusing malformed or overlapping IP fragments to exhaust or crash the target.	netsec s.45	-
+ARP	Address Resolution Protocol; broadcasts to map an IP address to a MAC address on the LAN and caches the answer.	netsec s.38	§26.3
+ARP spoofing / cache poisoning	Sending forged ARP replies so the victim maps another host's IP to the attacker's MAC, redirecting traffic (MITM or DoS).	netsec s.42,44	§26.4
+arpwatch	Tool that monitors IP-to-MAC pairings and alerts on suspicious changes.	-	§26.5
+DHCP	Protocol giving a joining host its IP address, DNS server and gateway via discover/offer/request/acknowledge.	netsec s.38	§27.2
+DHCP spoofing	Racing a forged DHCP offer to set the attacker as gateway or DNS server (MITM).	-	§27.4
+DHCP starvation	Flooding DHCP requests with fake MACs to exhaust the address pool so legitimate clients get none (local DoS).	netsec s.42,44	-
+BGP	Protocol by which autonomous systems announce IP routes; malicious ASs can hijack traffic.	netsec s.38	§29.3
+IP spoofing	Forging the source IP address of packets, used to abuse IP-based trust or hide DoS sources; replies go to the spoofed host (blind).	netsec s.42-43,62	§25.6
+Port	16-bit number identifying a process/service on a host; ports below 1024 are reserved.	netsec s.48	§30.2
+UDP	Best-effort, connectionless transport protocol with ports and a non-cryptographic checksum.	netsec s.55	§30.3
+TCP	Connection-oriented, reliable, in-order byte-stream transport protocol using sequence and ACK numbers.	netsec s.47	§30.4
+Three-way handshake	TCP setup: SYN, SYN-ACK, ACK exchanging initial sequence numbers.	netsec s.48	§30.4
+Sequence number	32-bit TCP counter indexing bytes of the sender's stream; ISN should be random.	netsec s.49	§30.4
+TCP flags	Header bits SYN, ACK, FIN, RST, PSH, URG (plus NS, CWR, ECE) signalling packet meaning.	netsec s.49	§30.4
+TCP sequence prediction / session hijacking	Guessing or sniffing sequence numbers to spoof packets into an existing TCP connection.	netsec s.51	§30.6
+TCP RST injection	Spoofing a TCP packet with RST set and a valid sequence number to abort a connection.	netsec s.52	§30.6
+Random initial sequence number	Unpredictable ISN that forces off-path attackers to guess 32 bits to inject packets.	-	§30.7
+DNS	Application-layer service, normally over UDP, that resolves domain names to IP addresses.	netsec s.55	§32.1
+DNS spoofing / cache poisoning	Getting a resolver to accept and cache forged name-to-IP records, e.g. by racing replies or high TTL.	-	§32.6
+Web spoofing	Attacker routes and rewrites a victim's web pages through their own server to observe and modify everything.	-	-
+Denial of Service (DoS)	Attack making a system unavailable by consuming bandwidth, system or application resources.	netsec s.58-60	§34.1
+Ping flood	Sending ICMP echo requests at maximum rate and size (ping -f -s 65507) to overwhelm a target.	netsec s.45,61	-
+UDP flood	Flooding UDP packets at a target port so it wastes bandwidth and resources sending replies or ICMP errors.	netsec s.63	-
+SYN flood / SYN spoofing	Sending many (spoofed) SYNs and never completing the handshake so server connection state/buffers fill up.	netsec s.53,64	§34.3
+SYN cookies	Defence where the server encodes connection state in the SYN-ACK sequence number and allocates state only after the final ACK.	netsec s.70	§34.3
+DDoS	Denial of service launched from many machines at once.	netsec s.65	§34.4
+Botnet / zombies	Network of compromised machines remotely controlled to launch attacks.	netsec s.65	§34.4
+Command-and-control (C&C)	Channel (e.g. IRC) used by an attacker to instruct botnet zombies.	netsec s.65	-
+Amplification attack	Spoofed requests with the victim as source that each trigger larger or multiple replies to the victim.	netsec s.66-67	-
+Amplification factor	Ratio of response size to request size in an amplification attack (slide: 30 B to 150 B).	netsec s.66	-
+Reflection (DNS reflection)	Bouncing replies off third-party servers like open DNS resolvers onto a victim by spoofing its address.	netsec s.67,69	-
+Slashdot effect	Legitimate traffic surge that overwhelms a site, showing DoS cannot be fully prevented.	netsec s.69	-
+Ingress filtering (RFC 2827)	ISP drops packets whose source IP could not legitimately come from that customer network, stopping spoofing near the source.	netsec s.70	-
+Stateful packet filter	Firewall that tracks open connections and forwards packets per access policy.	netsec s.69	§35.3
+CAPTCHA	Human-solvable challenge used as proof-of-work against application-resource DoS.	netsec s.70	§24.1
