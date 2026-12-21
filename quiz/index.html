@@ -129,10 +129,12 @@ function renderCard(){
   if(!q){c.innerHTML=`<div class="empty"><h2>${st.mode==='missed'?'Nothing missed here':'All done here'}</h2><p>${st.mode==='new'?'You have answered every question in this selection. Try Missed or All, or come back after 8:00 tomorrow for new ones.':'Pick another subject or switch to All.'}</p><button class="btn" id="go-all">Show all questions</button></div>`;return}
   const i=d.indexOf(q), L='ABCD', a=st.picked;
   if(i>=0)st.pos=i;
+  if(st.permFor!==q.id||!Array.isArray(st.perm)||st.perm.length!==q.options.length){const p=q.options.map((_,k)=>k);for(let j=p.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[p[j],p[r]]=[p[r],p[j]]}st.perm=p;st.permFor=q.id}
+  const P=st.perm, shown=k=>L[P.indexOf(k)];
   c.innerHTML=`<div class="meta"><span class="subj">${esc(subjects[q.subject]||q.subject)}</span><span>${esc(q.id)}</span>${q.added===newest()?'<span class="new">New</span>':''}</div>
   <p class="q">${esc(q.question)}</p>
-  <div class="opts">${q.options.map((o,k)=>`<button class="opt${a===null?'':k===q.answer?' right':k===a?' wrong':''}" data-k="${k}" ${a===null?'':'disabled'}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
-  ${a===null?'':`<div class="reveal"><p class="verdict ${a===q.answer?'ok':'no'}">${a===q.answer?'Correct.':'Not quite. The answer is '+L[q.answer]+'.'}</p><p class="short">${esc(q.explanation)}</p>${q.details?`<div class="full"><h3>Full explanation</h3>${String(q.details).split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}<div class="refs"><span><b>Slides:</b> ${esc(q.slides)}</span><span><b>Textbook:</b> ${esc(q.book)}</span></div></div>`}
+  <div class="opts">${P.map((k,n)=>`<button class="opt${a===null?'':k===q.answer?' right':k===a?' wrong':''}" data-k="${k}" ${a===null?'':'disabled'}><span class="k">${L[n]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
+  ${a===null?'':`<div class="reveal"><p class="verdict ${a===q.answer?'ok':'no'}">${a===q.answer?'Correct.':'Not quite. The answer is '+shown(q.answer)+'.'}</p><p class="short">${esc(q.explanation)}</p>${q.details?`<div class="full"><h3>Full explanation</h3>${String(q.details).split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}<div class="refs"><span><b>Slides:</b> ${esc(q.slides)}</span><span><b>Textbook:</b> ${esc(q.book)}</span></div></div>`}
   <div class="nav"><span class="pos">${i>=0?`${i+1} of ${d.length}`:'Answered'} in this selection</span><span><button class="btn" id="skip">${a===null?'Skip':'Back to list'}</button> ${a===null?'':'<button class="btn primary" id="next">Next question</button>'}</span></div>`;
 }
 function renderStats(){
@@ -166,7 +168,7 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{
   if(e.target.closest('input,textarea'))return;
   const k='abcd1234'.indexOf(e.key.toLowerCase());
-  if(k>=0&&st.picked===null&&st.cur){const b=document.querySelector(`.opt[data-k="${k%4}"]`);b?.click()}
+  if(k>=0&&st.picked===null&&st.cur){const b=document.querySelectorAll('.opt')[k%4];b?.click()}
   else if(e.key==='Enter'&&st.picked!==null){e.preventDefault();next()}
 });
 addEventListener('claude:export',e=>e.detail.setRows('#card',questions.map(q=>({ID:q.id,Subject:subjects[q.subject]||q.subject,Question:q.question,A:q.options[0],B:q.options[1],C:q.options[2],D:q.options[3],Answer:'ABCD'[q.answer],Explanation:q.explanation,'Full explanation':q.details||'',Slides:q.slides,Textbook:q.book,'Your result':progress[q.id]?(progress[q.id].correct?'right':'wrong'):''}))));

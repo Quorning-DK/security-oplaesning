@@ -49,7 +49,7 @@ Input format for `quiz_add.py` (one object per question):
  "sl": "L3 lecture3 s.33-34", "bk": "§6.6"}
 ```
 
-The full explanation (`x`, stored as `details`) is shown under the short one after the student answers. It must teach the concept, not just repeat the answer: define the concept, walk through why the correct option is right (step by step for calculations and protocol traces), say why each wrong option is wrong (by its content, not by letter, since options are shuffled), and end with an exam tip or the slides-vs-book difference where there is one. `quiz_add.py` refuses a question whose full explanation is missing or under 80 words.
+The full explanation (`x`, stored as `details`) is shown under the short one after the student answers. It must teach the concept, not just repeat the answer: define the concept, walk through why the correct option is right (step by step for calculations and protocol traces), say why each wrong option is wrong (by its content, never by letter: the page shuffles the options every time), and end with an exam tip or the slides-vs-book difference where there is one. `quiz_add.py` refuses a question whose full explanation is missing or under 80 words.
 
 ## How to write a question (match the exam)
 
