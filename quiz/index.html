@@ -97,7 +97,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
 const LS='secquiz-progress-v1';
 let subjects={}, questions=[], progress={}, db=null, uid=null;
-let st={subject:'all',mode:'new',cur:null,picked:null};
+let st={subject:'all',mode:'new',cur:null,picked:null,seed:Math.random().toString(36).slice(2)};
 try{progress=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 
 function newest(){return questions.reduce((m,q)=>q.added>m?q.added:m,'')}
@@ -105,6 +105,7 @@ function deck(){
   let l=questions.filter(q=>st.subject==='all'||q.subject===st.subject);
   if(st.mode==='new')l=l.filter(q=>!progress[q.id]);
   if(st.mode==='missed')l=l.filter(q=>progress[q.id]&&!progress[q.id].correct);
+  if(st.subject==='all'){const h=x=>{let v=2166136261;for(const c of x+'|'+st.seed)v=Math.imul(v^c.charCodeAt(0),16777619);return v>>>0};return l.sort((a,b)=>h(a.id)-h(b.id))}
   const o=Object.keys(subjects);
   return l.sort((a,b)=>b.added.localeCompare(a.added)||o.indexOf(a.subject)-o.indexOf(b.subject)||a.id.localeCompare(b.id));
 }
@@ -123,6 +124,7 @@ function renderCard(){
   if(!q||(!d.includes(q)&&st.picked===null)){q=d[0];st.cur=q?.id??null;st.picked=null}
   if(!q){c.innerHTML=`<div class="empty"><h2>${st.mode==='missed'?'Nothing missed here':'All done here'}</h2><p>${st.mode==='new'?'You have answered every question in this selection. Try Missed or All, or come back after 8:00 tomorrow for new ones.':'Pick another subject or switch to All.'}</p><button class="btn" id="go-all">Show all questions</button></div>`;return}
   const i=d.indexOf(q), L='ABCD', a=st.picked;
+  if(i>=0)st.pos=i;
   c.innerHTML=`<div class="meta"><span class="subj">${esc(subjects[q.subject]||q.subject)}</span><span>${esc(q.id)}</span>${q.added===newest()?'<span class="new">New</span>':''}</div>
   <p class="q">${esc(q.question)}</p>
   <div class="opts">${q.options.map((o,k)=>`<button class="opt${a===null?'':k===q.answer?' right':k===a?' wrong':''}" data-k="${k}" ${a===null?'':'disabled'}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
@@ -143,8 +145,10 @@ async function save(q,k){
 }
 function next(){
   const d=deck(), i=d.findIndex(x=>x.id===st.cur);
-  const n=d.filter(x=>x.id!==st.cur);
-  st.cur=(st.mode==='all'?d[i+1]?.id:n[0]?.id)??null; st.picked=null; render(); window.scrollTo({top:$('card').offsetTop-80,behavior:'smooth'});
+  let n;
+  if(i>=0)n=st.mode==='all'?d[i+1]:(d.length>1?d[(i+1)%d.length]:null);
+  else n=d.length?d[(st.pos||0)%d.length]:null;
+  st.cur=n?.id??null; st.picked=null; render(); window.scrollTo({top:$('card').offsetTop-80,behavior:'smooth'});
 }
 document.addEventListener('click',e=>{
   const t=e.target.closest('button'); if(!t)return;
@@ -163,7 +167,7 @@ document.addEventListener('keydown',e=>{
 });
 addEventListener('claude:export',e=>e.detail.setRows('#card',questions.map(q=>({ID:q.id,Subject:subjects[q.subject]||q.subject,Question:q.question,A:q.options[0],B:q.options[1],C:q.options[2],D:q.options[3],Answer:'ABCD'[q.answer],Explanation:q.explanation,Slides:q.slides,Textbook:q.book,'Your result':progress[q.id]?(progress[q.id].correct?'right':'wrong'):''}))));
 window.claude?.hot?.snapshot?.(()=>st);
-const boot=d=>{if(d&&d.subject)st={...st,...d};render()};
+const boot=d=>{if(d&&d.subject)st={...st,...d,seed:d.seed||st.seed};render()};
 window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
 
 (async()=>{
