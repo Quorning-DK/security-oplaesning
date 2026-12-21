@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Security exam quiz</title>
+<meta name="claude:search" content="A daily multiple-choice quiz for an introductory computer security course, in the style of the written exam. Each card has one question with four options; picking one reveals the right answer, an explanation and where to read it in the slides and textbook. Questions are grouped by subject and progress is remembered, like flashcards or a quiz deck.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10191e);--ink:light-dark(#121212,#eef2f4);--mute:light-dark(#5b6670,#9fb0ba);--red:light-dark(#e3120b,#ff5a4f);--slate:light-dark(#2e6f8e,#7fb8d4);--panel:light-dark(#e3ecf0,#1b2a32);--line:light-dark(#cfdbe1,#2c3f4a);--ok:light-dark(#0f7b45,#4cd38a);--okbg:light-dark(#e2f5ea,#123a26);--bad:light-dark(#b3120c,#ff7a70);--badbg:light-dark(#fde6e4,#3e1714)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2{font-family:"Source Serif 4",Georgia,serif;font-weight:600;line-height:1.05;margin:0}
+h1{font-size:clamp(32px,6vw,48px)}
+h2{font-size:22px}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px}
+header{border-top:6px solid var(--red);padding:22px 0 14px}
+.tab{display:inline-block;background:var(--red);color:#fff;font-weight:600;font-size:13px;padding:3px 10px;margin-bottom:12px}
+.sub{color:var(--mute);margin:8px 0 0}
+.sub b{color:var(--ink)}
+.scroll{overflow-x:auto;display:flex;gap:8px;padding:12px 0 4px;scrollbar-width:thin}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--slate);outline-offset:2px}
+.chip{flex:none;min-height:44px;padding:8px 14px;border:1px solid var(--line);background:var(--bg);border-radius:22px;font-size:14px;white-space:nowrap}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip small{opacity:.7;margin-left:4px}
+.modes{display:flex;gap:0;margin:10px 0 0;border:1px solid var(--line);border-radius:10px;overflow:hidden;width:fit-content;max-width:100%}
+.modes button{min-height:44px;padding:8px 16px;border:0;background:var(--bg);font-size:14px;border-right:1px solid var(--line)}
+.modes button:last-child{border-right:0}
+.modes button[aria-pressed=true]{background:var(--slate);color:#fff}
+main{background:var(--panel);margin-top:16px;padding:20px 0 28px}
+.card{background:var(--bg);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
+.meta .subj{color:var(--slate);font-weight:600}
+.meta .new{background:var(--red);color:#fff;padding:1px 8px;border-radius:10px;font-weight:600}
+.q{font-size:18px;font-weight:500;margin:0 0 16px;white-space:pre-wrap}
+.opts{display:grid;gap:10px}
+.opt{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;align-items:start;text-align:left;width:100%;min-height:48px;padding:12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);font-size:16px;white-space:pre-wrap}
+.opt:hover:not(:disabled){border-color:var(--slate)}
+.opt .k{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--panel);font-weight:600;font-size:14px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.right .k{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.opt.wrong .k{background:var(--bad);color:#fff}
+.reveal{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.verdict{font-weight:600;margin:0 0 6px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.refs{display:grid;gap:4px;font-size:14px;color:var(--mute);margin-top:10px}
+.refs b{color:var(--ink);font-weight:600}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:16px;flex-wrap:wrap}
+.btn{min-height:44px;padding:10px 18px;border-radius:10px;border:1px solid var(--line);background:var(--bg);font-weight:500}
+.btn.primary{background:var(--red);color:#fff;border-color:var(--red)}
+.pos{font-size:14px;color:var(--mute)}
+.empty{text-align:center;padding:30px 10px}
+.empty p{color:var(--mute)}
+section.stats{padding:26px 0 40px}
+.rows{display:grid;gap:12px;margin-top:14px}
+.row{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:14px}
+.bar{grid-column:1/-1;height:10px;background:var(--panel);border-radius:5px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .g{background:var(--ok)}.bar .r{background:var(--bad)}
+.note{font-size:13px;color:var(--mute);margin-top:18px}
+@media (prefers-reduced-motion:no-preference){.opt{transition:border-color .15s,background .15s}}
+</style>
+</head>
+<body>
+<header>
+ <div class="wrap">
+  <span class="tab">Introduction to Security 2026</span>
+  <h1>Exam practice, one question at a time</h1>
+  <p class="sub" id="sub">Loading questions…</p>
+  <div class="scroll" id="chips" role="group" aria-label="Subject"></div>
+  <div class="modes" role="group" aria-label="Which questions">
+   <button id="m-new" data-m="new" aria-pressed="true">Not answered</button>
+   <button id="m-missed" data-m="missed" aria-pressed="false">Missed</button>
+   <button id="m-all" data-m="all" aria-pressed="false">All</button>
+  </div>
+ </div>
+</header>
+<main>
+ <div class="wrap"><div class="card" id="card" aria-live="polite"><p class="pos">Loading questions…</p></div></div>
+</main>
+<section class="stats">
+ <div class="wrap">
+  <h2>Your progress by subject</h2>
+  <div class="rows" id="rows"></div>
+  <p class="note" id="note">New questions are added every morning at 8:00, one per subject. Your answers are saved to your account, so you can continue on your phone.</p>
+ </div>
+</section>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const today=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})();
+const LS='secquiz-progress-v1';
+let subjects={}, questions=[], progress={}, db=null, uid=null;
+let st={subject:'all',mode:'new',cur:null,picked:null};
+try{progress=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
+
+function newest(){return questions.reduce((m,q)=>q.added>m?q.added:m,'')}
+function deck(){
+  let l=questions.filter(q=>st.subject==='all'||q.subject===st.subject);
+  if(st.mode==='new')l=l.filter(q=>!progress[q.id]);
+  if(st.mode==='missed')l=l.filter(q=>progress[q.id]&&!progress[q.id].correct);
+  const o=Object.keys(subjects);
+  return l.sort((a,b)=>b.added.localeCompare(a.added)||o.indexOf(a.subject)-o.indexOf(b.subject)||a.id.localeCompare(b.id));
+}
+function renderHead(){
+  const n=questions.length, done=questions.filter(q=>progress[q.id]).length, ok=questions.filter(q=>progress[q.id]?.correct).length;
+  const latest=newest(), fresh=questions.filter(q=>q.added===latest).length;
+  $('sub').innerHTML=n?`<b>${n}</b> questions · <b>${fresh}</b> added ${latest===today?'today':esc(latest)} · you have answered <b>${done}</b>, <b>${ok}</b> right`:'No questions yet.';
+  const cnt=s=>questions.filter(q=>(s==='all'||q.subject===s)&&!progress[q.id]).length;
+  $('chips').innerHTML=[['all','All subjects'],...Object.entries(subjects)].map(([k,v])=>`<button class="chip" data-s="${esc(k)}" aria-pressed="${st.subject===k}">${esc(v)}<small>${cnt(k)} left</small></button>`).join('');
+  for(const b of document.querySelectorAll('.modes button'))b.setAttribute('aria-pressed',b.dataset.m===st.mode);
+}
+function renderCard(){
+  const d=deck(), c=$('card');
+  if(!questions.length){c.innerHTML='<div class="empty"><h2>No questions yet</h2><p>They appear here as soon as they are added.</p></div>';return}
+  let q=questions.find(x=>x.id===st.cur);
+  if(!q||(!d.includes(q)&&st.picked===null)){q=d[0];st.cur=q?.id??null;st.picked=null}
+  if(!q){c.innerHTML=`<div class="empty"><h2>${st.mode==='missed'?'Nothing missed here':'All done here'}</h2><p>${st.mode==='new'?'You have answered every question in this selection. Try Missed or All, or come back after 8:00 tomorrow for new ones.':'Pick another subject or switch to All.'}</p><button class="btn" id="go-all">Show all questions</button></div>`;return}
+  const i=d.indexOf(q), L='ABCD', a=st.picked;
+  c.innerHTML=`<div class="meta"><span class="subj">${esc(subjects[q.subject]||q.subject)}</span><span>${esc(q.id)}</span>${q.added===newest()?'<span class="new">New</span>':''}</div>
+  <p class="q">${esc(q.question)}</p>
+  <div class="opts">${q.options.map((o,k)=>`<button class="opt${a===null?'':k===q.answer?' right':k===a?' wrong':''}" data-k="${k}" ${a===null?'':'disabled'}><span class="k">${L[k]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+  ${a===null?'':`<div class="reveal"><p class="verdict ${a===q.answer?'ok':'no'}">${a===q.answer?'Correct.':'Not quite. The answer is '+L[q.answer]+'.'}</p><p>${esc(q.explanation)}</p><div class="refs"><span><b>Slides:</b> ${esc(q.slides)}</span><span><b>Textbook:</b> ${esc(q.book)}</span></div></div>`}
+  <div class="nav"><span class="pos">${i>=0?`${i+1} of ${d.length}`:'Answered'} in this selection</span><span><button class="btn" id="skip">${a===null?'Skip':'Back to list'}</button> ${a===null?'':'<button class="btn primary" id="next">Next question</button>'}</span></div>`;
+}
+function renderStats(){
+  $('rows').innerHTML=Object.entries(subjects).map(([k,v])=>{
+    const qs=questions.filter(q=>q.subject===k), n=qs.length||1, ok=qs.filter(q=>progress[q.id]?.correct).length, bad=qs.filter(q=>progress[q.id]&&!progress[q.id].correct).length;
+    return `<div class="row"><span>${esc(v)}</span><span>${ok} right · ${bad} wrong · ${qs.length-ok-bad} left</span><div class="bar"><i class="g" style="width:${ok/n*100}%"></i><i class="r" style="width:${bad/n*100}%"></i></div></div>`}).join('');
+}
+function render(){renderHead();renderCard();renderStats()}
+async function save(q,k){
+  const rec={picked:k,correct:k===q.answer,at:new Date().toISOString(),tries:(progress[q.id]?.tries||0)+1};
+  progress[q.id]=rec;
+  try{localStorage.setItem(LS,JSON.stringify(progress))}catch(e){}
+  if(db&&uid){try{await db.collection('data/users/'+uid).doc(q.id).set(rec)}catch(e){$('note').textContent='Your answer was saved on this device only: the account store refused it ('+(e?.code||'error')+').'}}
+}
+function next(){
+  const d=deck(), i=d.findIndex(x=>x.id===st.cur);
+  const n=d.filter(x=>x.id!==st.cur);
+  st.cur=(st.mode==='all'?d[i+1]?.id:n[0]?.id)??null; st.picked=null; render(); window.scrollTo({top:$('card').offsetTop-80,behavior:'smooth'});
+}
+document.addEventListener('click',e=>{
+  const t=e.target.closest('button'); if(!t)return;
+  if(t.dataset.s){st.subject=t.dataset.s;st.cur=null;st.picked=null;render()}
+  else if(t.dataset.m){st.mode=t.dataset.m;st.cur=null;st.picked=null;render()}
+  else if(t.classList.contains('opt')&&st.picked===null){const q=questions.find(x=>x.id===st.cur);st.picked=+t.dataset.k;save(q,st.picked);render()}
+  else if(t.id==='next')next();
+  else if(t.id==='skip'){if(st.picked===null)next();else{st.cur=null;st.picked=null;render()}}
+  else if(t.id==='go-all'){st.mode='all';st.subject='all';st.cur=null;render()}
+});
+document.addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  const k='abcd1234'.indexOf(e.key.toLowerCase());
+  if(k>=0&&st.picked===null&&st.cur){const b=document.querySelector(`.opt[data-k="${k%4}"]`);b?.click()}
+  else if(e.key==='Enter'&&st.picked!==null){e.preventDefault();next()}
+});
+addEventListener('claude:export',e=>e.detail.setRows('#card',questions.map(q=>({ID:q.id,Subject:subjects[q.subject]||q.subject,Question:q.question,A:q.options[0],B:q.options[1],C:q.options[2],D:q.options[3],Answer:'ABCD'[q.answer],Explanation:q.explanation,Slides:q.slides,Textbook:q.book,'Your result':progress[q.id]?(progress[q.id].correct?'right':'wrong'):''}))));
+window.claude?.hot?.snapshot?.(()=>st);
+const boot=d=>{if(d&&d.subject)st={...st,...d};render()};
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data);
+
+(async()=>{
+  const timer=setTimeout(()=>{if(!questions.length)$('card').innerHTML='<div class="empty"><h2>Can\'t reach the questions yet</h2><p>Check your connection, or that you are signed in to Claude.</p></div>'},10000);
+  db=await window.claude?.use?.('db').catch(()=>null);
+  if(!db){clearTimeout(timer);$('card').innerHTML='<div class="empty"><h2>Sign in to see the questions</h2><p>The questions are stored with your Claude account.</p></div>';return}
+  const user=await window.claude.use('user').catch(()=>null);
+  uid=user?await user.id().catch(()=>null):null;
+  db.doc('quiz/meta').onSnapshot(s=>{if(s.exists){subjects=s.data().subjects||{};render()}},()=>{});
+  db.collection('questions').onSnapshot(s=>{
+    if(!s.metadata.fromCache)clearTimeout(timer);
+    questions=s.docs.map(x=>({id:x.id,...x.data()})).filter(q=>Array.isArray(q.options)&&q.options.length===4);
+    render();
+  },e=>{clearTimeout(timer);$('card').innerHTML='<div class="empty"><h2>Couldn\'t load the questions</h2><p>'+esc(e?.code)+'</p></div>'});
+  if(uid)db.collection('data/users/'+uid).onSnapshot(s=>{
+    for(const d of s.docs){const r=d.data();const l=progress[d.id];if(!l||(r.at||'')>=(l.at||''))progress[d.id]=r}
+    try{localStorage.setItem(LS,JSON.stringify(progress))}catch(e){}
+    render();
+  },()=>{});
+})();
+}
+</script>
+</body>
+</html>

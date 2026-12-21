@@ -29,6 +29,13 @@ Everything here is Markdown text extracted from the course material, plus indexe
 - `lectures/NNN-*/INDEX.md` — per lecture: pensum overview, slide-by-slide → book map, concept → where-to-read table, assigned reading/exercises, quiz with answers, gaps & pitfalls.
 - `lectures/NNN-*/terms.tsv` — per-lecture glossary (term, definition, slide ref, textbook ref; tab-separated, no header).
 
+## Daily quiz (exam-style practice)
+
+- The student practises in the **Security exam quiz** artifact (https://claude.ai/artifact/MFyAVBpeLFVt7CyTXSP5aj, slug `a40dcc49-99cd-40d7-8e4f-d389a48e6c74`), which works on phone too. One multiple-choice question per card, 4 options like the exam; after answering it shows the answer, an explanation, and slide + textbook refs. The student's answers are saved per account.
+- 8 subjects (ids `goals net sym asym chan aac fw pen`, see `quiz/DAILY.md`). Started 2026-12-21 with 5 per subject (40).
+- A scheduled task ("Daily security quiz questions", every day 07:43 Europe/Copenhagen) adds 1 new question per subject and pushes a phone notification. Procedure and writing rules: `quiz/DAILY.md`.
+- Questions live in the artifact's database (source of truth). `quiz/questions.json` is the repo copy, `quiz/index.html` the page. Scripts: `tools/quiz_add.py`, `tools/quiz_db_files.py`, `tools/quiz_from_db.py`.
+
 ## Lecture folders
 
 | Folder | Lecture | Content |
@@ -78,9 +85,11 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 ## Status and possible next steps
 
 - Done (2026-12-21): textbook split, all lectures indexed, glossary, coverage map.
+- Done (2026-12-21): daily quiz artifact + scheduled task (see "Daily quiz").
 - Not done: past-exam analysis (map each exam question to lecture/book section, find recurring topics). The student said "for now" lectures only, so ask before starting it.
 - Git: the repo was empty, so `claude/project-thread-e8wox3` is the default branch.
 
 ## Changelog
 
+- 2026-12-21: Daily quiz added: `quiz/` (page, 40 questions, DAILY.md procedure), `tools/quiz_*.py`, quiz artifact with database, daily scheduled task.
 - 2026-12-21: Repo created. Textbook split into `book/`, lecture PDFs extracted, 13 lectures indexed (one subagent each), `GLOSSARY.md`, `book/COVERAGE.md`, `README.md`, `CLAUDE.md`, this file and `tools/` added. Rule added: keep this file up to date.
