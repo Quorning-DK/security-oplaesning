@@ -2,7 +2,7 @@
 
 This file briefs a new Claude session on what this repo is, how it was built, and how to work in it. `CLAUDE.md` (auto-loaded) points here.
 
-**Last updated:** 2026-12-24. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
+**Last updated:** 2026-12-25. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
 
 ## What this repo is
 
@@ -92,6 +92,7 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 
 ## Changelog
 
+- 2026-12-25: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-015 to -017; 136 in total).
 - 2026-12-24: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-012 to -014; 112 in total).
 - 2026-12-23: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-009 to -011; 88 in total).
 - 2026-12-22: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-006 to -008; 64 in total). Fixed `tools/quiz_add.py`, whose duplicate check crashed when `quiz/questions.json` already had questions.
