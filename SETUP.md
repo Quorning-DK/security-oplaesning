@@ -21,7 +21,7 @@ Open **[quiz/quiz-offline.html](quiz/quiz-offline.html)** in a browser. On GitHu
 It is the same page as the online quiz, with every question built in:
 
 - Choose **All subjects** (questions in a random order, mixed) or one subject (newest first).
-- Choose **Not answered**, **Missed** (the ones you got wrong) or **All**.
+- Choose **To practise** (questions you haven't answered yet plus the ones you got wrong last time, marked "Missed before", until you get them right), **Missed** (only the ones you got wrong) or **All**.
 - Tap an option, or press A–D / 1–4 on a keyboard. The options are shuffled every time, so you can't memorise "it's C".
 - After answering you see whether you were right, a short explanation, a **full explanation** (the concept, why the right option is right, why each wrong one is wrong, an exam tip), and where to read it: lecture + slide number and textbook section.
 - **Skip** moves on without answering, **Next question** (or Enter) continues after answering.

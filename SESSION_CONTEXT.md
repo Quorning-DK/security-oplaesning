@@ -2,7 +2,7 @@
 
 This file briefs a new Claude session on what this repo is, how it was built, and how to work in it. `CLAUDE.md` (auto-loaded) points here.
 
-**Last updated:** 2026-12-21. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
+**Last updated:** 2026-12-25. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
 
 ## What this repo is
 
@@ -92,6 +92,7 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 
 ## Changelog
 
+- 2026-12-25: Quiz page: the "Not answered" pile is now "To practise" and also holds questions answered wrong last time (marked "Missed before") until answered right. Repo copy synced from the database (136 questions) and offline quiz rebuilt.
 - 2026-12-21: `SETUP.md` added (guide for classmates: offline quiz, reading the repo, own Claude quiz + daily task). Offline quiz `quiz/quiz-offline.html` built by `tools/build_offline_quiz.py` (the page uses built-in `window.QUIZ_DATA` when present); daily procedure now rebuilds it.
 - 2026-12-21: Quiz page shuffles the answer options every time a question is shown (letters A-D follow the shown order).
 - 2026-12-21: Every quiz question now has a full explanation (`details`, ~150-200 words) shown after answering; written for the 40 existing questions, required by `tools/quiz_add.py` and `quiz/DAILY.md` for new ones.

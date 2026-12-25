@@ -34,6 +34,7 @@ main{background:var(--panel);margin-top:16px;padding:20px 0 28px}
 .card{background:var(--bg);border-radius:14px;padding:20px;box-shadow:0 1px 0 var(--line)}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;font-size:13px;color:var(--mute);margin-bottom:10px}
 .meta .subj{color:var(--slate);font-weight:600}
+.meta .again{border:1.5px solid var(--bad);color:var(--bad);padding:0 8px;border-radius:10px;font-weight:600}
 .meta .new{background:var(--red);color:#fff;padding:1px 8px;border-radius:10px;font-weight:600}
 .q{font-size:18px;font-weight:500;margin:0 0 16px;white-space:pre-wrap}
 .opts{display:grid;gap:10px}
@@ -78,7 +79,7 @@ section.stats{padding:26px 0 40px}
   <p class="sub" id="sub">Loading questions…</p>
   <div class="scroll" id="chips" role="group" aria-label="Subject"></div>
   <div class="modes" role="group" aria-label="Which questions">
-   <button id="m-new" data-m="new" aria-pressed="true">Not answered</button>
+   <button id="m-new" data-m="new" aria-pressed="true">To practise</button>
    <button id="m-missed" data-m="missed" aria-pressed="false">Missed</button>
    <button id="m-all" data-m="all" aria-pressed="false">All</button>
   </div>
@@ -107,7 +108,7 @@ try{progress=JSON.parse(localStorage.getItem(LS)||'{}')}catch(e){}
 function newest(){return questions.reduce((m,q)=>q.added>m?q.added:m,'')}
 function deck(){
   let l=questions.filter(q=>st.subject==='all'||q.subject===st.subject);
-  if(st.mode==='new')l=l.filter(q=>!progress[q.id]);
+  if(st.mode==='new')l=l.filter(q=>!progress[q.id]?.correct);
   if(st.mode==='missed')l=l.filter(q=>progress[q.id]&&!progress[q.id].correct);
   if(st.subject==='all'){const h=x=>{let v=2166136261;for(const c of x+'|'+st.seed)v=Math.imul(v^c.charCodeAt(0),16777619);return v>>>0};return l.sort((a,b)=>h(a.id)-h(b.id))}
   const o=Object.keys(subjects);
@@ -117,7 +118,7 @@ function renderHead(){
   const n=questions.length, done=questions.filter(q=>progress[q.id]).length, ok=questions.filter(q=>progress[q.id]?.correct).length;
   const latest=newest(), fresh=questions.filter(q=>q.added===latest).length;
   $('sub').innerHTML=n?`<b>${n}</b> questions · <b>${fresh}</b> added ${latest===today?'today':esc(latest)} · you have answered <b>${done}</b>, <b>${ok}</b> right`:'No questions yet.';
-  const cnt=s=>questions.filter(q=>(s==='all'||q.subject===s)&&!progress[q.id]).length;
+  const cnt=s=>questions.filter(q=>(s==='all'||q.subject===s)&&!progress[q.id]?.correct).length;
   $('chips').innerHTML=[['all','All subjects'],...Object.entries(subjects)].map(([k,v])=>`<button class="chip" data-s="${esc(k)}" aria-pressed="${st.subject===k}">${esc(v)}<small>${cnt(k)} left</small></button>`).join('');
   for(const b of document.querySelectorAll('.modes button'))b.setAttribute('aria-pressed',b.dataset.m===st.mode);
 }
@@ -126,12 +127,12 @@ function renderCard(){
   if(!questions.length){c.innerHTML='<div class="empty"><h2>No questions yet</h2><p>They appear here as soon as they are added.</p></div>';return}
   let q=questions.find(x=>x.id===st.cur);
   if(!q||(!d.includes(q)&&st.picked===null)){q=d[0];st.cur=q?.id??null;st.picked=null}
-  if(!q){c.innerHTML=`<div class="empty"><h2>${st.mode==='missed'?'Nothing missed here':'All done here'}</h2><p>${st.mode==='new'?'You have answered every question in this selection. Try Missed or All, or come back after 8:00 tomorrow for new ones.':'Pick another subject or switch to All.'}</p><button class="btn" id="go-all">Show all questions</button></div>`;return}
+  if(!q){c.innerHTML=`<div class="empty"><h2>${st.mode==='missed'?'Nothing missed here':'All done here'}</h2><p>${st.mode==='new'?'You have answered every question in this selection correctly. Try All, or come back after 8:00 tomorrow for new ones.':'Pick another subject or switch to All.'}</p><button class="btn" id="go-all">Show all questions</button></div>`;return}
   const i=d.indexOf(q), L='ABCD', a=st.picked;
   if(i>=0)st.pos=i;
   if(st.permFor!==q.id||!Array.isArray(st.perm)||st.perm.length!==q.options.length){const p=q.options.map((_,k)=>k);for(let j=p.length-1;j>0;j--){const r=Math.floor(Math.random()*(j+1));[p[j],p[r]]=[p[r],p[j]]}st.perm=p;st.permFor=q.id}
   const P=st.perm, shown=k=>L[P.indexOf(k)];
-  c.innerHTML=`<div class="meta"><span class="subj">${esc(subjects[q.subject]||q.subject)}</span><span>${esc(q.id)}</span>${q.added===newest()?'<span class="new">New</span>':''}</div>
+  c.innerHTML=`<div class="meta"><span class="subj">${esc(subjects[q.subject]||q.subject)}</span><span>${esc(q.id)}</span>${q.added===newest()?'<span class="new">New</span>':''}${a===null&&progress[q.id]&&!progress[q.id].correct?'<span class="again">Missed before</span>':''}</div>
   <p class="q">${esc(q.question)}</p>
   <div class="opts">${P.map((k,n)=>`<button class="opt${a===null?'':k===q.answer?' right':k===a?' wrong':''}" data-k="${k}" ${a===null?'':'disabled'}><span class="k">${L[n]}</span><span>${esc(q.options[k])}</span></button>`).join('')}</div>
   ${a===null?'':`<div class="reveal"><p class="verdict ${a===q.answer?'ok':'no'}">${a===q.answer?'Correct.':'Not quite. The answer is '+shown(q.answer)+'.'}</p><p class="short">${esc(q.explanation)}</p>${q.details?`<div class="full"><h3>Full explanation</h3>${String(q.details).split(/\n\s*\n/).map(t=>`<p>${esc(t.trim())}</p>`).join('')}</div>`:''}<div class="refs"><span><b>Slides:</b> ${esc(q.slides)}</span><span><b>Textbook:</b> ${esc(q.book)}</span></div></div>`}
