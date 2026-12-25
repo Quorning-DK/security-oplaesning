@@ -2,6 +2,8 @@
 
 A searchable, Markdown copy of the whole course (slides, textbook, exercises, past exams), with every lecture mapped to the textbook sections that explain it. Built so Claude can answer questions fast, but it works for reading too.
 
+**Sharing with classmates? Start with [SETUP.md](SETUP.md)**: offline quiz, how to read the repo, and how to get your own Claude quiz with daily questions.
+
 ## Where things are
 
 | Path | What |
@@ -16,6 +18,7 @@ A searchable, Markdown copy of the whole course (slides, textbook, exercises, pa
 | `lectures/NNN-*/sources/*.md` | Raw text of every PDF in that lecture folder, per slide/page |
 | `lectures/NNN-*/course-README.md` | The original course page for the lecture |
 | [stallings/exercises.md](stallings/exercises.md) | Stallings & Brown exercises (ch. 1, 2, 4, 23) |
+| [quiz/](quiz/DAILY.md) | Daily exam-style multiple-choice quiz: questions, the quiz page, how new ones are added each morning |
 | `exams/` | Past exams 2015–2019 (with solutions where available) + 2024 SWU exam, raw text. Not analysed yet. |
 
 ## Lectures and pensum
