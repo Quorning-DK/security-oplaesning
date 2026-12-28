@@ -2,7 +2,7 @@
 
 This file briefs a new Claude session on what this repo is, how it was built, and how to work in it. `CLAUDE.md` (auto-loaded) points here.
 
-**Last updated:** 2026-12-27. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
+**Last updated:** 2026-12-28. **Keep this file current:** every commit that changes the repo must also update this file (sections + Changelog below).
 
 ## What this repo is
 
@@ -92,6 +92,7 @@ To add new material: unzip `sec26-main.zip` to a temp dir, re-run the extract sc
 
 ## Changelog
 
+- 2026-12-28: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-024 to -026; 208 in total). Built on the 2026-12-27 branch. Python cache files removed from git and ignored.
 - 2026-12-27: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-021 to -023; 184 in total). Built on the 2026-12-26 batch's branch.
 - 2026-12-26: 24 quiz questions added (ids goals/net/sym/asym/chan/aac/fw/pen-018 to -020; 160 in total). Merged the earlier daily batches' branch into this one.
 - 2026-12-25: Quiz page: the "Not answered" pile is now "To practise" and also holds questions answered wrong last time (marked "Missed before") until answered right. Repo copy synced from the database (136 questions) and offline quiz rebuilt.
