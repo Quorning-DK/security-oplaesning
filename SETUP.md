@@ -62,24 +62,31 @@ The original repo is private, so ask its owner to add you, or to send you a zip.
 
 The quiz page is a Claude **artifact** (a small web page saved in your Claude account) with a database for the questions and your answers, so it syncs between your laptop and phone. A **scheduled task** adds new questions every morning. Both are tied to an account, so you need your own.
 
-In a Claude Code session on your repo, paste this:
+**Use the page in this repo, unchanged.** [quiz/index.html](quiz/index.html) is the exact page the original quiz runs (same file, same version). Do not let Claude write or "improve" its own page: that is how you end up with a different, worse quiz. You start with your own empty progress; nobody else's answers are copied.
+
+In a Claude Code session on your repo (on the branch that has `quiz/index.html`), paste this:
 
 ```text
-Set up my own copy of the daily security quiz from this repo:
+Set up my own copy of the daily security quiz from this repo. Do NOT write, redesign or edit
+the quiz page: publish quiz/index.html byte for byte as it is in the repo.
 1. Read SETUP.md, SESSION_CONTEXT.md and quiz/DAILY.md.
-2. Create a new artifact from quiz/index.html (title "Security exam quiz"). Declare the capabilities
+2. Create a new artifact by publishing the file quiz/index.html unchanged (publish_files with
+   as "index.html", title "Security exam quiz"). Then declare exactly these capabilities:
    {"db": {"rules": [{"path": "questions", "read": "view", "write": "owner"},
                      {"path": "quiz", "read": "view", "write": "owner"},
                      {"path": "data/users/{self}", "write": "interact"}]}, "user": {}}
 3. Load all questions from quiz/questions.json into its database: run
    python3 -I tools/quiz_db_files.py quiz/questions.json <a folder in your working dir> .
-   and write the files with db_write_files (at most 50 per call; also write meta.json to quiz/meta).
-   Check the count with db_list.
-4. Replace the old artifact slug and URL in quiz/DAILY.md and SESSION_CONTEXT.md with my new ones.
-5. Create a scheduled task that runs every day at 07:43 Europe/Copenhagen in a fresh session, with
+   and write the files with db_write_files, op "set", paths questions/<id> (at most 50 per call),
+   plus meta.json to the path quiz/meta. Check with db_list that the count matches
+   quiz/questions.json.
+4. Open the page and check it shows the subjects, questions with four shuffled options, and the
+   short and full explanation after answering. If not, fix the data, not the page.
+5. Replace the old artifact slug and URL in quiz/DAILY.md and SESSION_CONTEXT.md with my new ones.
+6. Create a scheduled task that runs every day at 07:43 Europe/Copenhagen in a fresh session, with
    push notifications, which follows quiz/DAILY.md to add 3 new questions per subject (24 a day),
    each with a short and a full explanation, and pushes them to this repo.
-6. Commit, and give me the link to my quiz page.
+7. Commit, and give me the link to my quiz page.
 ```
 
 Change the time, the number of questions or the subjects in that text if you want something else. Open the quiz link on your phone (signed in to the Claude app or claude.ai) and add it to your home screen.
