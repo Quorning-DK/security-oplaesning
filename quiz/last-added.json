@@ -1,642 +1,410 @@
 [
  {
-  "id": "goals-001",
+  "id": "goals-033",
   "subject": "goals",
-  "added": "2026-12-21",
-  "question": "An attacker floods a hospital's record server so that doctors cannot open patient files during an emergency. In a separate incident, a stolen nurse account is used to silently change a prescribed dosage. Which security goals were compromised in the two incidents?",
+  "added": "2026-12-31",
+  "question": "A company reads every line of the source code of an open source login program and finds no backdoor. It then builds the program with a compiler that it downloaded from an unknown website. Can the company now be sure that the finished program has no backdoor?",
   "options": [
-   "Confidentiality in both incidents, since an unauthorised party accessed the system.",
-   "Availability in the first incident and integrity in the second.",
-   "Integrity in both incidents, since data was affected each time.",
-   "Confidentiality in the first incident and availability in the second."
+   "Yes, since the program is open source, so other users would have found a backdoor in the finished program.",
+   "Yes, since the finished program can only do what the source code says, and the source code has been read.",
+   "No, since open source programs are less secure than closed ones: attackers can read the code and find errors.",
+   "No, since the compiler can add a backdoor that is not in the source code. The review assumed an honest compiler."
   ],
-  "answer": 1,
-  "explanation": "Flooding stops legitimate access (availability, DoS). Changing the dosage is unauthorised modification (integrity). Nothing was disclosed in the first incident, so confidentiality is not the main loss there.",
-  "slides": "L1 intro26 s.40-42",
-  "book": "§5.6 (book uses A = authenticity), §34.1 for availability"
+  "answer": 3,
+  "explanation": "The company checked the source code, but it runs the output of the compiler. A dishonest compiler can insert code that nobody sees in the source. The honesty of the compiler was an assumption, and every assumption is a potential vulnerability.",
+  "details": "The lecture's rule is that each security assumption, technical or not, is a potential vulnerability. When you judge a system, you should therefore ask what must be true for the conclusion to hold.\n\nHere the company concludes that the program is clean because its source code is clean. This only follows if the compiler translates the code faithfully. Ken Thompson described the problem in \"Reflections on Trusting Trust\", which is extra reading for lecture 1: a manipulated compiler can recognise a login program and add a backdoor while it builds it. The source code still looks perfect.\n\nThe compiler is thus part of the trusted computing base, the parts that must work correctly for the system to be secure.\n\nWhy the other options are wrong:\n- The finished program does what the compiler wrote, which need not be what the source code says.\n- Open source lets others read the source, but this company's own copy was built with its own compiler, so nobody else has looked at it.\n- Open code is not a weakness in itself. The principle of open design says that security must not depend on secret mechanisms.\n\nExam tip: look for the unstated assumption in the scenario. You can never remove all of them, but you should make as few as possible, for example by getting tools from a verified source.",
+  "slides": "L1 intro26 s.33-38, 56",
+  "book": "§1.12 (TCB), §1.1; extra reading: Thompson"
  },
  {
-  "id": "goals-002",
+  "id": "goals-034",
   "subject": "goals",
-  "added": "2026-12-21",
-  "question": "A vendor keeps its encryption algorithm secret and advertises that 'attackers cannot break what they cannot see'. Which security principle does this violate?",
+  "added": "2026-12-31",
+  "question": "A film service encrypts its films, and the customer's own computer decrypts and shows them. The service wants to prevent customers from saving a copy. The key is hidden deep inside the player program. Why is this goal so hard to reach?",
   "options": [
-   "Complete mediation: every encryption must be checked by a reference monitor.",
-   "Open design: security should depend only on the secrecy of the key, not on the secrecy of the mechanism (Kerckhoffs' principle).",
-   "Economy of mechanism: a secret algorithm is always simpler than a public one.",
-   "Least privilege: the algorithm should only be given the privileges it needs."
+   "The key is sent over the internet, where anybody on the network can read it and share it with the customers.",
+   "Encryption protects only integrity, so another mechanism is needed to keep the content of the film secret.",
+   "The adversary is the customer, who controls the computer where both the key and the decrypted film end up.",
+   "Films are too large for strong encryption, so the service has to use a weak cipher that customers can break."
   ],
-  "answer": 1,
-  "explanation": "Open design / Kerckhoffs' principle / Shannon's maxim: assume the enemy knows the system. Secret algorithms ('security through obscurity') tend to fail once reverse-engineered, e.g. DRM.",
-  "slides": "L1 intro26 s.48",
+  "answer": 2,
+  "explanation": "The customer must be able to see the film, so the key and the decrypted film are on a machine that the customer controls. Hiding the key only makes the search longer. The slides call copy protection (DRM) the hard case for open design.",
+  "details": "Open design says that the security of a system should not depend on the secrecy of its mechanisms. Only the key should be secret. This works well when the adversary does not have the key.\n\nWith digital rights management (DRM), the roles are unusual. The customer is both the legitimate receiver and the adversary. To show the film, the customer's computer needs the key and must produce the decrypted film. A customer with full control of the computer can search the memory for the key, change the player or record the screen. The service can only hide the key and make the search harder, which is security through obscurity.\n\nThis is why the slides call DRM a hard case. They add that Sony in 2005 went so far as to compromise its own customers' machines to protect its music.\n\nWhy the other options are wrong:\n- Symmetric ciphers such as AES easily handle large files, so the cipher need not be weak.\n- The key can be sent safely over a secure channel. The problem is what happens after it arrives.\n- Encryption gives confidentiality. It is integrity that it does not give by itself.\n\nExam tip: always ask who the adversary is and what they control. Encryption protects against outsiders, but not against the person who holds the key.",
+  "slides": "L1 intro26 s.19-22, 48",
   "book": "§1.9, §5.8"
  },
  {
-  "id": "goals-003",
+  "id": "goals-035",
   "subject": "goals",
-  "added": "2026-12-21",
-  "question": "Select the INcorrect statement about the principles of fail-safe defaults and complete mediation.",
+  "added": "2026-12-31",
+  "question": "A document system checks an employee's rights once, at login, and remembers the result for as long as the employee stays logged in. Ida is dismissed on Thursday, and all her rights are deleted at once. On Friday she still downloads documents, since she never logged out. Which principle does the system violate?",
   "options": [
-   "Complete mediation requires that every access to every object is checked, not only the first one.",
-   "A firewall that denies all traffic not explicitly allowed (allowlist) follows the principle of fail-safe defaults.",
-   "A program that checks file permissions once and then keeps using a cached decision after the permissions have changed violates complete mediation.",
-   "A filter that blocks a list of known-bad inputs and allows everything else follows the principle of fail-safe defaults."
+   "Complete mediation: every access must be checked, and here later accesses rely on an old answer.",
+   "Open design: the employees should have been told how and when the system checks their rights.",
+   "Economy of mechanism: a system that both checks rights and stores documents is too complex.",
+   "Separation of duties: a second person should have approved the deletion of Ida's rights."
   ],
-  "answer": 3,
-  "explanation": "A denylist is fail-open: anything you forgot to list gets through. Fail-safe defaults means default deny (allowlist). The caching example is a TOCTTOU-style mediation failure.",
-  "slides": "L1 intro26 s.51-52",
-  "book": "§1.8, §1.10, §1.13; allowlist/denylist §35.2"
+  "answer": 0,
+  "explanation": "Complete mediation means that every access to an object is monitored and controlled. The system controls only the login and then trusts the remembered answer, so a change in rights has no effect. The cure is to check at each access, or to end the sessions when rights change.",
+  "details": "Complete mediation means that access to any object must be monitored and controlled, without exceptions. The book describes a reference monitor: a point that all accesses have to pass, and which makes the decision each time.\n\nStep by step in the scenario:\n- At login the system looks up Ida's rights and stores the answer: allowed.\n- On Thursday the rights are deleted in the database, but the stored answer is not touched.\n- On Friday the system uses the stored answer. Nobody checks whether it still holds.\n\nRemembering an earlier decision is tempting, because it is faster. The price is a gap between the check and the use, much like a time-of-check to time-of-use error. The system should check the rights at each download, or at least end all of Ida's sessions when her rights are removed.\n\nWhy the other options are wrong:\n- Open design is about not depending on secret mechanisms. More information to the staff would not have stopped Ida.\n- Separation of duties prevents one person from completing a sensitive task alone. The deletion was correct.\n- Economy of mechanism asks for simple design, but a simple system with the same rule would have the same error.\n\nExam tip: compare with fail-safe defaults, which is about the answer when no rule applies. Complete mediation is about whether the question is asked each time.",
+  "slides": "L1 intro26 s.52",
+  "book": "§1.8, §1.13"
  },
  {
-  "id": "goals-004",
-  "subject": "goals",
-  "added": "2026-12-21",
-  "question": "An accountant could both register new suppliers and approve payments to them, and used this to pay a fake supplier they had created. Which principle would most directly have prevented this fraud?",
+  "id": "net-033",
+  "subject": "net",
+  "added": "2026-12-31",
+  "question": "A DNS resolver sends a query with a random 16-bit ID, and accepts the first answer with the right ID. An attacker who cannot see the traffic manages to send 100 forged answers with different IDs before the real answer arrives. How likely is it that one is accepted, and how does it change if the resolver also picks a random 16-bit source port for each query?",
   "options": [
-   "Open design: the payment procedure should be public.",
-   "Psychological acceptability: the payment system should be easy to use.",
-   "Minimum exposure: the payment server should not be reachable from the internet.",
-   "Separation of duties: one person should not be able to complete a sensitive task alone."
+   "About 1 in 655. With random ports, it is about 1 in 1,310.",
+   "About 1 in 655. The ports change nothing, since the answer always comes from port 53.",
+   "About 1 in 65,536. With random ports, it is about 1 in 131,072.",
+   "About 1 in 655. With random ports, it is about 1 in 43 million."
   ],
   "answer": 3,
-  "explanation": "Splitting 'create supplier' and 'approve payment' between two people means fraud needs collusion. The book calls this separation of responsibility.",
-  "slides": "L1 intro26 s.53",
-  "book": "§1.7"
+  "explanation": "There are 2^16 = 65,536 IDs, so 100 guesses give 100/65,536, about 1 in 655. With a random port the attacker must guess 32 bits, and 100/2^32 is about 1 in 43 million. The answer comes from port 53, but it must be sent to the port that the resolver chose.",
+  "details": "A classic DNS query travels over UDP without any encryption or signature. The resolver recognises the right answer by a few numbers in the packet. An off-path attacker, who cannot see the query, has to guess them.\n\nThe calculation:\n- The ID has 16 bits, which gives 2^16 = 65,536 possibilities.\n- 100 different guesses give the chance 100/65,536, or about 1 in 655.\n- A random source port adds 16 bits. Now 2^32, about 4.3 billion, combinations are possible, and 100/2^32 is about 1 in 43 million.\n\nThe extra bits are multiplied and not added: each ID can be combined with each port. This is why the chance does not just become half as large.\n\nIt is true that a name server always answers from port 53. But the destination port of the answer must be the source port of the query, and this is the number that the attacker has to hit.\n\nThe other wrong option forgets that the attacker has 100 attempts and not one.\n\nExam tip: this protects only against attackers who cannot see the traffic. An on-path attacker reads both the ID and the port in the query, and only has to be faster than the real server. The Kaminsky attack makes repeated attempts possible by asking for names that do not exist.",
+  "slides": "L2 network-security-slides s.54-55 (DNS over UDP); Riser p.5",
+  "book": "§32.6-32.7"
  },
  {
-  "id": "goals-005",
-  "subject": "goals",
-  "added": "2026-12-21",
-  "question": "A company requires 20-character random passwords that must be changed every week. Soon most employees have their password on a sticky note on their screen. Which principle was ignored, and what is the result?",
+  "id": "net-034",
+  "subject": "net",
+  "added": "2026-12-31",
+  "question": "Mallory's home connection can send 100 Mbit/s. She sends large ping packets at full speed to a university's server, which has a 10 Gbit/s connection. She uses her own IP address as the source. The server answers each ping with a packet of the same size. What is the most likely result?",
   "options": [
-   "Fail-safe defaults: the system should lock all accounts until passwords are reset.",
-   "Psychological acceptability: users work around mechanisms that are too burdensome, which weakens confidentiality instead of strengthening it.",
-   "Economy of mechanism: long passwords make the authentication code too complex to verify.",
-   "Least privilege: employees should not be allowed to choose their own passwords."
+   "The server is not affected, since routers on the internet do not forward ping packets.",
+   "The server hardly notices, while the answers fill up Mallory's own connection.",
+   "The server runs out of memory, since it must remember each ping until Mallory confirms the answer.",
+   "The server's connection is full, since each ping makes it both receive and send a packet."
   ],
   "answer": 1,
-  "explanation": "Security that is too hard to use gets circumvented. The book phrases this as 'consider human factors'.",
-  "slides": "L1 intro26 s.54",
-  "book": "§1.2"
+  "explanation": "The attack uses 100 Mbit/s of 10,000 Mbit/s, which is 1% of the server's capacity. The answers go back to Mallory and use just as much of her own line. This is why real attackers spoof the source address and use many machines or amplification.",
+  "details": "A ping flood tries to use up the victim's bandwidth with ICMP echo requests. The target answers each request with an echo reply. A flood of this kind works only if the attacker can send more than the victim can receive.\n\nThe numbers:\n- Mallory sends 100 Mbit/s. The server can receive 10,000 Mbit/s, so she uses 1% of it.\n- The answers have the same size, so 100 Mbit/s is sent back to the source address, which is Mallory's own.\n\nThe slides show such an attempt with ping -f -s 65507 against an ITU server and conclude that the target is \"not particularly overwhelmed\".\n\nAttackers have three ways to improve the attack: spoof the source address so that the answers go elsewhere, use a botnet (DDoS), or use amplification, where small requests give large answers.\n\nWhy the other options are wrong:\n- The server does receive and send, but only 1% of its capacity in each direction.\n- Ping has no connection and no handshake, so there is no state to remember. Filling the memory with half-open connections is a SYN flood.\n- Routers normally forward ping, although some firewalls block it.\n\nExam tip: always compare the attacker's total capacity with the victim's, and check where the answers go.",
+  "slides": "L2 network-security-slides s.45, 61-62, 65-66",
+  "book": "§34.1, §34.4 (ping flood itself: slides only)"
  },
  {
-  "id": "net-001",
+  "id": "net-035",
   "subject": "net",
-  "added": "2026-12-21",
-  "question": "Select the correct alternative about the Dolev-Yao adversary model.",
+  "added": "2026-12-31",
+  "question": "An attacker in another country wants to harm a company in Copenhagen. The attacker has no access to any machine on the company's local network. Which of these attacks can the attacker NOT carry out directly from abroad?",
   "options": [
-   "The adversary is off-path: it can neither see nor modify traffic, and can only send spoofed packets.",
-   "The adversary can break any cryptographic primitive given enough time, so only physical security helps.",
-   "The adversary controls the network: it can read, modify, block and inject messages, but it cannot break cryptographic primitives or guess secret keys.",
-   "The adversary can only passively eavesdrop on messages, and cannot modify or inject them."
+   "Flood the company's web server with TCP SYN packets that have forged source addresses.",
+   "Send forged ARP replies, so that the employees' computers send their traffic to the attacker.",
+   "Send forged DNS answers to the company's DNS resolver, while guessing the ID of its queries.",
+   "Send DNS requests with the company's IP address as the source to open resolvers."
+  ],
+  "answer": 1,
+  "explanation": "ARP translates IP addresses to MAC addresses within one local network, and routers do not forward ARP messages. The attacker must therefore be on the same network. The other three attacks use IP packets, which can be sent from anywhere.",
+  "details": "Which attacks are possible depends on the layer that the protocol belongs to and on how far its messages travel.\n\nARP finds the MAC address that belongs to an IP address on the local network. The question is broadcast to all machines on that network, and the answer goes directly to the one that asked. ARP messages are not carried in IP packets, and a router does not send them on. A forged ARP reply from abroad never reaches the employees' computers. The attacker would first need a machine inside, for example a laptop infected with malware.\n\nWhy the other attacks work from a distance:\n- A SYN flood consists of ordinary TCP/IP packets to a public server. The source addresses can be forged, since IP does not check them.\n- In a DNS amplification attack, the requests go to open resolvers anywhere in the world, and the large answers are sent to the company.\n- Forged DNS answers are UDP packets that can be sent blindly. The chance of guessing the ID is small, but the attack does not require that the attacker is on the same network.\n\nExam tip: ARP spoofing, MAC flooding, DHCP starvation and DHCP spoofing normally require access to the local network. IP spoofing, SYN floods and amplification do not. The slides list ARP poisoning and DHCP starvation under local DoS, and ping floods under remote DoS.",
+  "slides": "L2 network-security-slides s.42-45, 53, 66",
+  "book": "§26.3-26.4, §25.6"
+ },
+ {
+  "id": "sym-033",
+  "subject": "sym",
+  "added": "2026-12-31",
+  "question": "Alice sends her bank a message that fits in one block. It begins with the amount '1000 KR' and is encrypted with AES in CBC mode. The IV is sent in front of the ciphertext, and there is no MAC. Mallory knows the format and wants to change the first digit from 1 to 9. What can she do?",
+  "options": [
+   "Change the first byte of the IV. Only the first byte of the message changes, and the rest is intact.",
+   "Change the first byte of the ciphertext block. Only the first byte of the message changes.",
+   "Nothing useful, since she must know the key to calculate how the IV has to be changed.",
+   "Nothing useful, since each change of the IV turns the whole message into random bytes."
+  ],
+  "answer": 0,
+  "explanation": "In CBC the first block is decrypted as P1 = D(C1) XOR IV. A change in the IV is therefore passed on to the same place in P1 and affects nothing else. Mallory XORs the first byte of the IV with '1' XOR '9', and needs no key. A MAC or AEAD would reveal it.",
+  "details": "In CBC mode each plaintext block is XORed with the previous ciphertext block before it is encrypted. The first block has no previous one, so the IV is used in its place. The IV is not secret and is sent along with the message.\n\nDecryption of the first block is P1 = D(C1) XOR IV. Step by step:\n- Mallory leaves C1 as it is, so D(C1) gives the same value as before.\n- She replaces the first byte of the IV with (IV byte) XOR '1' XOR '9'.\n- At the bank, the first byte becomes '1' XOR '1' XOR '9' = '9'.\n- All other bytes are unchanged, so the bank reads 9000 KR.\n\nWhy the other options are wrong:\n- A change in C1 itself changes the input to the block cipher. The whole of P1 then becomes random bytes.\n- A changed IV does not garble anything, since it is only used in the XOR after the decryption.\n- The calculation needs only the known plaintext byte and the wanted one, and not the key.\n\nCompare this with a change in a later block C_i: this garbles P_i and flips the same bits in P_(i+1). With the IV there is no garbled block, so the attack is even cleaner.\n\nExam tip: encryption does not give integrity. Use AEAD, or encrypt-then-MAC with the IV covered by the tag.",
+  "slides": "L3 lecture3 s.33-35",
+  "book": "§6.6, §8.7-8.8"
+ },
+ {
+  "id": "sym-034",
+  "subject": "sym",
+  "added": "2026-12-31",
+  "question": "Alice and Bob share one secret key k and use it in both directions. Each message is protected with AEAD and carries a number: Alice's first message to Bob has number 1, and so does Bob's first message to Alice. Alice sends the message 'Transfer approved' as her number 1. Mallory stops it and sends it back to Alice. What happens?",
+  "options": [
+   "Alice accepts it as Bob's first message. A separate key for each direction prevents this.",
+   "Alice's decryption fails, since a message can only be opened by the receiver it was made for.",
+   "Alice accepts it, but only because the tag is too short. A tag of 256 bits prevents this.",
+   "Alice discovers it, since the number shows that the message has already been used once."
+  ],
+  "answer": 0,
+  "explanation": "The tag proves only that somebody with the key k made the message, and Alice did so herself. Bob's first message would also have number 1, so everything fits. With one key per direction, or with the sender's name covered by the tag, Alice would reject it.",
+  "details": "This is a reflection attack: a message is sent back to the one who made it. It is a close relative of the replay attack.\n\nAEAD gives confidentiality and integrity. A valid tag means that the message was made by someone who knows k and has not been changed since. With a symmetric key there are two such people, Alice and Bob. Nothing in the message says which of them it came from.\n\nWhat Alice checks:\n- Is the tag valid under k? Yes, she computed it herself.\n- Is the number the one that she expects from Bob? Yes, his first message is also number 1.\n\nShe therefore believes that Bob has approved the transfer.\n\nWhy the other options are wrong:\n- Symmetric decryption uses the same key as encryption, so Alice can open her own messages.\n- The length of the tag matters only when an attacker tries to guess a tag. Here the tag is genuine.\n- Alice counts the messages received from Bob, and she has received none, so number 1 is not used.\n\nThe solution is to use different keys in the two directions or to include the sender's name in the associated data. The book's description of TLS has separate encryption and MAC keys for the client and the server.\n\nExam tip: a valid tag says that the key was used. It does not say by whom, when or for whom.",
+  "slides": "L3 lecture3 s.35, 44-45, 49",
+  "book": "§8.8, §5.9; §31.1 (keys per direction)"
+ },
+ {
+  "id": "sym-035",
+  "subject": "sym",
+  "added": "2026-12-31",
+  "question": "A device accepts a new program if its hash value is equal to a 64-bit value that the manufacturer has built into the device. The hash function has no known weaknesses. An attacker can compute 2^40 hash values per second and wants the device to accept malware. About how long will it take?",
+  "options": [
+   "About 2^63 seconds, since the attacker must on average try half of all 64-bit values.",
+   "About 2^24 seconds, or half a year, since the malware must match one given hash value.",
+   "The time cannot be estimated, since hash functions are one-way and cannot be reversed.",
+   "Less than one second, since about 2^32 attempts are enough to find two files with the same hash."
+  ],
+  "answer": 1,
+  "explanation": "The malware must hit a value that is already fixed. This is a second pre-image attack and takes about 2^64 attempts, so 2^64 / 2^40 = 2^24 seconds, about 194 days. The birthday bound of 2^32 is for finding any two files with the same hash, which does not help here.",
+  "details": "Two of the requirements for a hash function sound alike, but give very different amounts of work:\n- Second pre-image resistance: given m1, find a different m2 with the same hash. The target is fixed.\n- Collision resistance: find any two different messages with the same hash. The attacker chooses both.\n\nFor an output of n bits and no weaknesses, the first takes about 2^n attempts. The second takes only about 2^(n/2), because of the birthday effect: each new hash can match any of the earlier ones.\n\nIn the scenario the value in the device is decided by the manufacturer. The attacker makes many small variations of the malware and hashes each one until the value fits. This takes about 2^64 attempts, and 2^64 / 2^40 = 2^24, or 16.8 million seconds. That is about 194 days.\n\nWhy the other options are wrong:\n- 2^32 attempts give two files with the same hash as each other, but not with the value in the device.\n- One-way does not mean impossible. Guessing always works if there is enough time, so 64 bits is too short.\n- 2^63 is a number of attempts and not of seconds. It must be divided by the speed.\n\nExam tip: ask whether the attacker chooses both messages. The birthday bound is not in the course book, but it is used in Stallings 2.6.",
+  "slides": "L3 lecture3 s.37-39",
+  "book": "§7.2; Stallings Problem 2.6 (birthday bound)"
+ },
+ {
+  "id": "asym-033",
+  "subject": "asym",
+  "added": "2026-12-31",
+  "question": "Consider the set {1, 2, 3, 4, 5} with multiplication modulo 6. Is it a group?",
+  "options": [
+   "Yes, since 1 is the neutral element, and each element has an inverse in the set.",
+   "No, since 2 · 3 = 0 modulo 6, and 0 is not in the set, so the set is not closed.",
+   "No, since a group must have a neutral element, and the set does not contain 0.",
+   "No, since the order of the factors matters when one calculates modulo 6."
+  ],
+  "answer": 1,
+  "explanation": "A group must be closed: the result of the operation must always be in the set. Here 2 · 3 = 6 = 0 modulo 6, which is outside. The elements 2, 3 and 4 also have no inverse. With a prime such as 5 or 7 as the modulus, the problem disappears.",
+  "details": "A group is a set with an operation that satisfies four requirements: closure, associativity, a neutral element, and an inverse for each element. If the order does not matter either, the group is called abelian.\n\nCheck the set {1, 2, 3, 4, 5} with multiplication modulo 6:\n- Closure: 2 · 3 = 6 = 0, and 3 · 4 = 12 = 0. Zero is not in the set, so this fails.\n- Neutral element: 1 works, since 1 · a = a.\n- Inverses: 5 · 5 = 25 = 1, so 5 is its own inverse. But 2 · a gives only 2, 4 and 0, and never 1. So 2 has no inverse, and neither do 3 and 4.\n\nOne failed requirement is enough, and here two fail.\n\nWhy the other options are wrong:\n- The neutral element for multiplication is 1. Zero is the neutral element for addition.\n- Multiplication modulo 6 is commutative, so the order does not matter.\n- Only 1 and 5 have inverses, as shown above.\n\nThe cause is that 6 = 2 · 3 is not a prime. When the modulus is a prime p, the numbers 1 to p - 1 always form a group, which the slides write as Z*_p. This is why Diffie-Hellman and ElGamal are described modulo a prime.\n\nExam tip: to show that something is not a group, one concrete counterexample is enough.",
+  "slides": "L4 asym s.6-8, 11",
+  "book": "slides only (used in §10.2-10.3)"
+ },
+ {
+  "id": "asym-034",
+  "subject": "asym",
+  "added": "2026-12-31",
+  "question": "A student wants to make Diffie-Hellman faster and uses the numbers 0 to 19 with ADDITION modulo 20 as the group. The generator is g = 3, so 'g^a' now means a · 3 modulo 20. Alice sends A = 11 and Bob sends B = 6. Eve sees both values. What is the shared key?",
+  "options": [
+   "Eve cannot find it, since the discrete logarithm problem is hard in all cyclic groups.",
+   "2, since Eve can divide by 3 modulo 20 and find a = 17, and then compute 17 · 6 modulo 20.",
+   "17, since the shared key in a group with addition is the sum of the two public values.",
+   "6, since the shared key is the product of the public values, which is 11 · 6 modulo 20."
+  ],
+  "answer": 1,
+  "explanation": "In this group the 'discrete logarithm' is a division: 3 · 7 = 21 = 1 modulo 20, so a = 11 · 7 = 77 = 17. The key is a · B = 17 · 6 = 102 = 2 modulo 20. Diffie-Hellman works in any cyclic group, but it is secure only where the discrete logarithm is hard.",
+  "details": "A group operation can be written additively or multiplicatively. In a group with addition, using the operation a times on g is written a · g, which corresponds to g^a in the other notation. Diffie-Hellman then looks like this: Alice sends a · g, Bob sends b · g, and both compute a · b · g.\n\nEve's attack:\n- She must solve a · 3 = 11 modulo 20.\n- The inverse of 3 under multiplication modulo 20 is 7, since 3 · 7 = 21 = 1.\n- So a = 11 · 7 = 77 = 17 modulo 20. Check: 17 · 3 = 51 = 11.\n- The key is a · B = 17 · 6 = 102 = 2 modulo 20.\n- Bob gets the same: b = 6 · 7 = 42 = 2, and 2 · 11 = 22 = 2.\n\nThe numbers are small here, but large numbers would not help. A modular inverse is quick to compute even for numbers with thousands of bits.\n\nWhy the other options are wrong:\n- The sum of the public values is (a + b) · g and not a · b · g.\n- Multiplying the public values gives 9ab, and not the key 3ab.\n- The hardness depends on the group. It is assumed for suitable groups Z*_p and elliptic curves, but it is false here.\n\nExam tip: elliptic curves are also written with addition, but there the operation is on points, and no fast \"division\" is known.",
+  "slides": "L4 asym s.5, 7, 9-10, 15",
+  "book": "§10.2-10.4"
+ },
+ {
+  "id": "asym-035",
+  "subject": "asym",
+  "added": "2026-12-31",
+  "question": "A manufacturer sends new software to its printers over the internet. The printers must reject software that others have made. Anyone can buy a printer, take it apart and read everything that is stored in it. Which solution is best?",
+  "options": [
+   "Attach a SHA-256 hash value to the software, and let the printers compute it and compare.",
+   "Encrypt the software with the printers' public key, and store the private key in the printers.",
+   "Sign the software with a private key at the manufacturer, and store the public key in the printers.",
+   "Attach a MAC to the software, and store the secret MAC key in all of the printers."
   ],
   "answer": 2,
-  "explanation": "Dolev-Yao = the network is the attacker (the book's in-path/MITM attacker), with 'perfect crypto' as the assumption. On-path (read only) and off-path are weaker attackers.",
-  "slides": "L2 netsec s.17-19",
-  "book": "§25.6"
+  "explanation": "With a signature, the printers need only the public key, which can verify but not sign. It does no harm that a buyer reads it. A MAC key that has been read from one printer can be used to make valid tags for malware to all printers.",
+  "details": "The goal is integrity and authenticity: the printer must know that the software comes from the manufacturer and has not been changed. The threat model says that everything stored in a printer is known to the attacker.\n\nWith a digital signature, sigma = sign(m, sk) is made with the private key, which never leaves the manufacturer. The printer runs ver(sigma, m, vk) with the public key. An attacker who takes a printer apart finds only vk, and it cannot be used to make signatures.\n\nNote that the public key must still be protected against being replaced in the printer. It does not have to be secret, but it has to be the right one.\n\nWhy the other options are wrong:\n- A MAC uses the same key to make and to check a tag. One opened printer gives the attacker the power to sign for all of them.\n- Encryption with a public key can be done by anybody, so it does not show who made the software. In addition, the private key could be read from a printer.\n- A plain hash has no key. The attacker computes the hash of the malware and attaches it.\n\nThis is the main difference between MACs and signatures on the slides: with a signature the verifier cannot sign.\n\nExam tip: if the one who checks is not fully trusted, or there are many who check, choose a signature and not a MAC.",
+  "slides": "L4 asym s.19-22",
+  "book": "§12.1, §8.1-8.3"
  },
  {
-  "id": "net-002",
-  "subject": "net",
-  "added": "2026-12-21",
-  "question": "An attacker on the same LAN keeps sending forged ARP replies saying that the IP address of the default gateway belongs to the attacker's MAC address. What is the main effect?",
-  "options": [
-   "The DHCP server runs out of IP addresses and new hosts cannot join the network.",
-   "Hosts on the LAN send their outgoing traffic to the attacker, who can read or modify it as a man-in-the-middle before forwarding it.",
-   "The switch's MAC table overflows, so the switch starts broadcasting all frames like a hub.",
-   "The attacker can spoof traffic from the gateway to any host on the internet."
-  ],
-  "answer": 1,
-  "explanation": "ARP cache poisoning redirects traffic at layer 2 (MITM). It becomes DoS only if the attacker drops the traffic. MAC flooding (switch table) and DHCP starvation are different attacks.",
-  "slides": "L2 netsec s.38, s.42-44",
-  "book": "§26.3-26.4"
- },
- {
-  "id": "net-003",
-  "subject": "net",
-  "added": "2026-12-21",
-  "question": "An attacker sends DNS requests of 60 bytes, with the source IP set to the victim's address, to open resolvers that answer with 3000-byte responses. The attacker sends 10 Mbit/s of requests. Which statement is correct?",
-  "options": [
-   "The amplification factor is 1/50, because the requests are smaller than the responses.",
-   "The amplification factor is 50, but the responses go back to the attacker, who is flooded instead.",
-   "The attack does not need IP spoofing, because the resolvers always answer the victim.",
-   "The amplification factor is 50, and the victim receives about 500 Mbit/s of responses from the resolvers."
-  ],
-  "answer": 3,
-  "explanation": "Amplification factor = response size / request size = 3000/60 = 50. Spoofing the victim's address as source makes the resolvers reflect the amplified responses at the victim. Compute the factor yourself: the slide's own 30 B to 150 B example is 5x, not the 50x printed next to it.",
-  "slides": "L2 netsec s.66-67",
-  "book": "not in book (DoS in general §34.1, §34.4)"
- },
- {
-  "id": "net-004",
-  "subject": "net",
-  "added": "2026-12-21",
-  "question": "Select the correct statement about SYN floods and SYN cookies.",
-  "options": [
-   "A SYN flood fills the server's memory with half-open connections; SYN cookies encode the connection state in the server's initial sequence number, so no state is kept until the final ACK arrives.",
-   "A SYN flood targets the client, which runs out of source ports; SYN cookies are HTTP cookies that identify legitimate clients.",
-   "SYN cookies encrypt the TCP handshake so that an attacker cannot read the sequence numbers.",
-   "A SYN flood only works if the attacker completes the three-way handshake for every connection."
-  ],
-  "answer": 0,
-  "explanation": "The victim is the server's state for half-open connections. SYN cookies make the server stateless until the client proves it got the SYN-ACK by returning the cookie in its ACK. The attacker usually spoofs source IPs and never completes the handshake.",
-  "slides": "L2 netsec s.48, s.53, s.64, s.70",
-  "book": "§30.4, §34.3"
- },
- {
-  "id": "net-005",
-  "subject": "net",
-  "added": "2026-12-21",
-  "question": "Select the INcorrect statement about integrity in the TCP/IP stack.",
-  "options": [
-   "The Ethernet CRC detects accidental bit errors, but an attacker who modifies a frame can simply recompute it.",
-   "The TCP checksum gives no integrity guarantee against a Dolev-Yao adversary.",
-   "An off-path attacker who can predict a connection's sequence numbers can inject data or reset the connection.",
-   "Random initial sequence numbers protect a TCP connection against an on-path attacker who can see the packets."
-  ],
-  "answer": 3,
-  "explanation": "An on-path attacker reads the sequence numbers directly, so randomness does not help; only cryptography (TLS) does. Random ISNs only stop off-path guessing. CRC and checksums are not cryptographic.",
-  "slides": "L2 netsec s.31-33, s.49-52",
-  "book": "§30.4, §30.6-30.7"
- },
- {
-  "id": "sym-001",
-  "subject": "sym",
-  "added": "2026-12-21",
-  "question": "Alice encrypts two different messages m1 and m2 with the one-time pad using the same key k, and Eve observes both ciphertexts c1 and c2. Which statement is correct?",
-  "options": [
-   "Eve can compute c1 XOR c2 = m1 XOR m2, which leaks information about both messages without knowing k.",
-   "Eve learns the key k directly from c1 XOR c2, without knowing any plaintext.",
-   "The scheme is still perfectly secret, because each ciphertext alone looks uniformly random.",
-   "Key reuse only affects integrity, so confidentiality is still guaranteed."
-  ],
-  "answer": 0,
-  "explanation": "The keys cancel out: c1 XOR c2 = m1 XOR m2. With some known structure in the messages (or one known plaintext) the rest falls. Perfect secrecy requires a fresh, uniformly random key as long as the message, used once.",
-  "slides": "L3 lecture3 s.16-18",
-  "book": "§6.3"
- },
- {
-  "id": "sym-002",
-  "subject": "sym",
-  "added": "2026-12-21",
-  "question": "A company encrypts a database of fixed-format 16-byte records with AES in ECB mode under one key. What is the main problem?",
-  "options": [
-   "Identical plaintext blocks give identical ciphertext blocks, so an eavesdropper can see which records are equal.",
-   "The AES key can be recovered from a few ECB ciphertexts.",
-   "ECB ciphertexts cannot be decrypted without the IV, which is not stored.",
-   "ECB mode requires a random IV for each block, which makes records twice as large."
-  ],
-  "answer": 0,
-  "explanation": "ECB encrypts every block independently and deterministically, so patterns leak (the classic penguin picture). It has no IV. Use CBC or CTR with a fresh IV/nonce, or better an AEAD mode.",
-  "slides": "L3 lecture3 s.32 (modes; ECB is reading only)",
-  "book": "§6.6"
- },
- {
-  "id": "sym-003",
-  "subject": "sym",
-  "added": "2026-12-21",
-  "question": "An attacker flips one bit in ciphertext block C_i of a message encrypted with AES in CBC mode. What happens when the receiver decrypts?",
-  "options": [
-   "Only the same bit in P_i is flipped, and all other blocks are unchanged.",
-   "Every plaintext block from P_i to the end of the message becomes garbled.",
-   "Decryption fails with an error, because CBC detects modified blocks.",
-   "Plaintext block P_i becomes garbled and the same bit is flipped in P_(i+1); decryption does not fail, so the receiver cannot tell."
-  ],
-  "answer": 3,
-  "explanation": "P_(i+1) = D(C_(i+1)) XOR C_i, so a flipped bit in C_i flips the same bit in P_(i+1), while P_i = D(C_i) XOR C_(i-1) turns into garbage. This malleability is why encryption alone does not give integrity: add a MAC or use AEAD.",
-  "slides": "L3 lecture3 s.33-34",
-  "book": "§6.6"
- },
- {
-  "id": "sym-004",
-  "subject": "sym",
-  "added": "2026-12-21",
-  "question": "Select the correct statement about the security properties of cryptographic hash functions.",
-  "options": [
-   "Collision resistance implies second pre-image resistance.",
-   "A hash function with a long enough output is a secure message authentication code.",
-   "A hash function provides confidentiality, because the input cannot be recovered from the output.",
-   "Pre-image resistance implies collision resistance."
-  ],
-  "answer": 0,
-  "explanation": "If you could find a second pre-image you would have a collision, so collision resistance is the strongest of the three. A hash is unkeyed, so anyone can recompute it: it is not a MAC. Low-entropy inputs (passwords) can be guessed, so hashing is not encryption.",
-  "slides": "L3 lecture3 s.38-39",
-  "book": "§7.2"
- },
- {
-  "id": "sym-005",
-  "subject": "sym",
-  "added": "2026-12-21",
-  "question": "A developer wants both confidentiality and integrity and combines AES-CTR with HMAC. Which construction is recommended?",
-  "options": [
-   "Append a SHA-256 hash of the plaintext to the ciphertext.",
-   "MAC-then-encrypt with the same key for both, because one key is easier to manage.",
-   "Encrypt only, because CTR mode already detects modified ciphertexts.",
-   "Encrypt-then-MAC: encrypt the message, then compute the MAC over the ciphertext, with a key different from the encryption key."
-  ],
-  "answer": 3,
-  "explanation": "Encrypt-then-MAC lets the receiver reject tampered ciphertexts before decrypting (MAC-then-encrypt enabled padding-oracle attacks). Use separate keys. Simplest of all: an AEAD mode such as AES-GCM or ChaCha20-Poly1305.",
-  "slides": "L3 lecture3 s.49-50",
-  "book": "§8.7-8.8"
- },
- {
-  "id": "asym-001",
-  "subject": "asym",
-  "added": "2026-12-21",
-  "question": "Alice and Bob run the textbook Diffie-Hellman key exchange in a cyclic group with generator g: Alice sends g^a and Bob sends g^b. Which problem must be hard for a passive eavesdropper not to learn the shared key?",
-  "options": [
-   "The computational Diffie-Hellman problem: computing g^(ab) from g, g^a and g^b.",
-   "Finding a generator g of the group.",
-   "Finding a collision in the hash function used to derive the key.",
-   "Factoring a large integer into its two prime factors."
-  ],
-  "answer": 0,
-  "explanation": "The eavesdropper sees g^a and g^b and needs g^(ab): that is exactly CDH. If discrete log were easy CDH would be too, but DL being hard is not known to be enough on its own. Factoring is the RSA assumption. Note: this only covers passive attackers; an active MITM breaks unauthenticated DH.",
-  "slides": "L4 asym s.14-15",
-  "book": "§10.3, §11.2"
- },
- {
-  "id": "asym-002",
-  "subject": "asym",
-  "added": "2026-12-21",
-  "question": "In ElGamal (slide notation), Alice has private key x and public key h = g^x. Bob encrypts m by picking a fresh random y and sending (c1, c2) = (g^y, h^y · m). How does Alice decrypt?",
-  "options": [
-   "She computes m = c2 / g^x.",
-   "She computes y from c1 = g^y and then m = c2 / h^y.",
-   "She computes c1^x = g^(xy) and recovers m = c2 · (g^(xy))^(-1).",
-   "She computes m = c1 · c2."
-  ],
-  "answer": 2,
-  "explanation": "c1^x = g^(yx) = h^y, the shared DH value; dividing c2 by it leaves m. Computing y from g^y is the discrete log problem, which is assumed hard. The book uses other letters (Bob receives, (g^r, m·B^r)).",
-  "slides": "L4 asym s.17-18",
-  "book": "§11.4"
- },
- {
-  "id": "asym-003",
-  "subject": "asym",
-  "added": "2026-12-21",
-  "question": "Select the INcorrect statement about digital signatures and MACs.",
-  "options": [
-   "Signatures can give non-repudiation while MACs cannot, because both parties of a MAC know the same key.",
-   "A digital signature on a message also keeps the message confidential from eavesdroppers.",
-   "Anyone who has the verification key can verify a digital signature.",
-   "Neither a MAC nor a digital signature on its own prevents an attacker from replaying an old message."
-  ],
-  "answer": 1,
-  "explanation": "Signatures give integrity and authenticity, not confidentiality: the message is sent in the clear. Replay protection needs nonces, timestamps or counters inside the signed/MACed data.",
-  "slides": "L4 asym s.19-21",
-  "book": "§12.1"
- },
- {
-  "id": "asym-004",
-  "subject": "asym",
-  "added": "2026-12-21",
-  "question": "Consider the group Z*_7 = {1, 2, 3, 4, 5, 6} with multiplication modulo 7. Which statement is correct?",
-  "options": [
-   "3 is a generator, because its powers 3, 2, 6, 4, 5, 1 give every element of the group.",
-   "0 is the identity element of the group.",
-   "2 is a generator, because 2^6 mod 7 = 1.",
-   "The order of the group is 7."
-  ],
-  "answer": 0,
-  "explanation": "3^1..3^6 mod 7 = 3, 2, 6, 4, 5, 1: all six elements, so 3 generates the group. 2 only gives 2, 4, 1 (order 3). The group has 6 elements and the identity for multiplication is 1. Every element satisfies a^6 = 1, so that does not make it a generator.",
-  "slides": "L4 asym s.6-11",
-  "book": "slides only (group theory); §10.2 for modular arithmetic"
- },
- {
-  "id": "asym-005",
-  "subject": "asym",
-  "added": "2026-12-21",
-  "question": "Why do protocols usually encrypt a random symmetric session key with public-key encryption, and then encrypt the actual data with that symmetric key?",
-  "options": [
-   "Public-key encryption does not give confidentiality, so a symmetric cipher must be added.",
-   "Public-key encryption is much slower than symmetric encryption, so it is only used to transport a short key, and the bulk data is encrypted symmetrically.",
-   "Public-key encryption can only be used once per key pair.",
-   "Symmetric encryption gives non-repudiation, which public-key encryption does not."
-  ],
-  "answer": 1,
-  "explanation": "This is hybrid encryption: asymmetric crypto solves key distribution, symmetric crypto is fast. TLS works the same way.",
-  "slides": "L4 asym s.13, s.16",
-  "book": "§11.6"
- },
- {
-  "id": "chan-001",
+  "id": "chan-033",
   "subject": "chan",
-  "added": "2026-12-21",
-  "question": "Consider the protocol step A -> B : {Kab, A}PKb, where PKb is B's public key. Which statement is correct?",
+  "added": "2026-12-31",
+  "question": "A bank's mobile app has the bank's public key built in and accepts no other key for the bank's server ('pinning'). An attacker breaks into a CA that all phones trust, and gets a false certificate for the bank's domain. The attacker controls the Wi-Fi of a café. What happens there?",
   "options": [
-   "A learns that B is alive and has received the key.",
-   "Only B can read Kab, but B gets no assurance that the message came from A, because anyone can encrypt under PKb.",
-   "A man-in-the-middle can read Kab, because the message is not signed.",
-   "B can be sure that the message came from A, because A's name is inside the encryption."
+   "The app refuses to connect to the attacker, but an ordinary browser may accept the false certificate.",
+   "Both accept, since the false certificate leads to a CA that the phone trusts.",
+   "The app accepts, since it checks only the CA, while the browser also checks the key.",
+   "Both refuse, since a certificate made by a hacked CA has a signature that is not valid."
   ],
-  "answer": 1,
-  "explanation": "Encryption gives confidentiality, not authentication. An attacker can send {Kae, A}PKb and B would accept it. A signature by A (or a MAC under an existing shared key) is needed to authenticate the sender.",
-  "slides": "L5 lecture4 s.4-12",
-  "book": "§13.1"
+  "answer": 0,
+  "explanation": "The false certificate has a valid signature from a trusted CA, so normal checking accepts it. The app also compares with the key it already knows, and the attacker has a different one. Pinning thus removes the need to trust all CAs, but the bank must plan carefully when it changes its key.",
+  "details": "A browser trusts a list of root CAs, and any of them can vouch for any domain. The whole system is therefore only as strong as the weakest CA. If one is broken into, the attacker can get a certificate with the bank's name and the attacker's own public key, and its signature is valid.\n\nWhat happens in the café:\n- The attacker answers in place of the bank and sends the false certificate.\n- An ordinary browser checks the name, the dates and the chain. Everything fits, so it accepts, unless the certificate has been revoked and the browser knows it.\n- The app also compares the public key with the one built in. They differ, so the app stops.\n\nWhy the other options are wrong:\n- The signature is made with the CA's real key, so it is valid. It is the content that is false.\n- The app does not leave the decision to the CAs, which is the point of pinning.\n- The last option has swapped the two: it is the app that checks the key.\n\nPinning has a price. If the bank changes its key without updating the app, its own customers are locked out.\n\nExam tip: pinning prevents the misuse, while certificate transparency only makes it visible afterwards. The book mentions that Chrome pins which CAs may vouch for certain websites. The slides have CRLSets as an answer to CAs that cannot be trusted.",
+  "slides": "L5 lecture4 s.16-17, 31",
+  "book": "§31.3, §13.4"
  },
  {
-  "id": "chan-002",
+  "id": "chan-034",
   "subject": "chan",
-  "added": "2026-12-21",
-  "question": "A phishing site at paypa1-login.com shows a valid padlock in the browser using a Domain Validated (DV) certificate. What does this certificate prove?",
+  "added": "2026-12-31",
+  "question": "A company owns shop.example and has a valid certificate for exactly this name from a trusted CA. It opens a new site, pay-shop.example, on the same server and uses the same certificate there. What does a customer's browser do when visiting https://pay-shop.example?",
   "options": [
-   "That the CA holds a copy of the site's private key for recovery.",
-   "That the site has been scanned and is free of malware.",
-   "That the CA checked that the applicant controls the domain paypa1-login.com, and nothing about whether the site is honest.",
-   "That the CA verified the legal identity of the company behind the site."
+   "It accepts, since the certificate is valid and the server has the private key that belongs to it.",
+   "It warns, since the certificate does not contain the name of the site that the customer is visiting.",
+   "It warns, since a private key may only be used by one web site at a time according to X.509.",
+   "It accepts, since both sites have the same IP address, and certificates are issued to addresses."
   ],
-  "answer": 2,
-  "explanation": "A DV certificate binds a public key to a domain name after a domain-control check. EV certificates add organisation checks. A valid certificate does not make a site trustworthy, and a CA never knows the subject's private key.",
-  "slides": "L5 lecture4 s.13, s.18, s.24",
+  "answer": 1,
+  "explanation": "A certificate binds a public key to a name, and the browser compares this name with the one in the address bar. Here they differ, so the browser cannot know that the key belongs to pay-shop.example. The company needs a certificate that includes the new name.",
+  "details": "A digital certificate says: this public key belongs to this name, and the CA has checked it. When a browser opens an HTTPS page, it must check several things: that the chain leads to a trusted root, that the dates are valid, that the certificate has not been revoked, and that the name in the certificate is the name in the address bar.\n\nHere everything is in order except the name. The slides list \"wrong name\" as the first example of an invalid certificate, together with self-signed, expired, untrusted root and weak cipher.\n\nThe check seems pedantic, as the company is honest. But the browser cannot know that. If it accepted any valid certificate, Mallory could use the certificate for her own domain mallory.example on a false copy of the bank's site, and it would look correct.\n\nWhy the other options are wrong:\n- Holding the private key proves only that the server is shop.example, which is not who the customer asked for.\n- Ordinary web certificates are issued to domain names. Many sites can share an IP address.\n- X.509 does not forbid that several sites use the same key. A certificate can also contain several names, and this would solve the problem.\n\nExam tip: a valid certificate answers the question \"whose key is this?\". You must still ask \"is this the one I wanted to talk to?\".",
+  "slides": "L5 lecture4 s.13-14, 19-20",
   "book": "§13.3-13.4"
  },
  {
-  "id": "chan-003",
+  "id": "chan-035",
   "subject": "chan",
-  "added": "2026-12-21",
-  "question": "What is OCSP stapling?",
+  "added": "2026-12-31",
+  "question": "A opens a gate at B by sending one signed message, where T is the current time and {...}skA means signed with A's private key:\n\n1. A -> B : {A, B, 'open', T}skA\n\nB knows A's genuine public key and opens if the signature is valid and T is at most 60 seconds old. Mallory can record and send messages, but cannot break the signature. Which statement is correct?",
   "options": [
-   "The CA re-signs the server's certificate for every new TLS connection.",
-   "The client downloads the CA's full certificate revocation list before every connection.",
-   "The web server regularly fetches a signed, time-stamped OCSP response for its own certificate and sends it to clients in the TLS handshake, so clients do not have to contact the CA.",
-   "The server attaches its private key to the certificate so the client can check that they match."
-  ],
-  "answer": 2,
-  "explanation": "Plain OCSP makes the client ask the CA (slow, and the CA learns which sites you visit). Stapling moves the query to the server; the response is signed by the CA, so the server cannot forge it.",
-  "slides": "L5 lecture4 s.26-30",
-  "book": "not in book (book covers CRLs and validity periods, §13.6)"
- },
- {
-  "id": "chan-004",
-  "subject": "chan",
-  "added": "2026-12-21",
-  "question": "In the TLS 1.2 record protocol, in which order does the sender process application data?",
-  "options": [
-   "Fragment, compress, add MAC, encrypt, add record header.",
-   "Compress, encrypt, fragment, add MAC, add record header.",
-   "Encrypt, add MAC, compress, fragment, add record header.",
-   "Add MAC, fragment, encrypt, compress, add record header."
+   "Mallory can open the gate by sending a recorded message again within 60 seconds.",
+   "Mallory can record a message, change T to a later time and use the message the next day.",
+   "Mallory cannot misuse a recorded message, since the signature shows that it comes from A.",
+   "Mallory cannot misuse a recorded message, since T is a nonce that B has chosen itself."
   ],
   "answer": 0,
-  "explanation": "TLS 1.2 uses MAC-then-encrypt, which later enabled padding-oracle attacks. TLS 1.3 replaces it with AEAD. The receiver reverses the order. Compressing after encrypting would be useless, since ciphertext does not compress.",
-  "slides": "L5 lecture4 s.43-44",
-  "book": "§8.7 (MAC-then-encrypt), §31.1"
+  "explanation": "The time stamp limits how long a message can be replayed, but within 60 seconds B cannot tell the copy from the original. Mallory cannot change T, as it is signed. B can remember the messages of the last minute, or send a fresh nonce that A has to sign.",
+  "details": "A signature shows who made a message and that it is unchanged. It does not show when it was sent or whether it has been used before. Protocols therefore add something fresh: a nonce or a time stamp. Both are on the slides' list of the parts that messages consist of.\n\nWith a time stamp, B compares T with its own clock. Clocks are never exactly equal and messages take time, so B must allow a window, here 60 seconds. Within it, a recorded copy passes every check: the signature is valid and T is recent enough. Afterwards the copy is rejected.\n\nWhy the other options are wrong:\n- T is covered by the signature. If Mallory changes it, the verification fails.\n- The signature is genuine on the copy too, since it is an exact copy. This is the very reason why replay works.\n- T is chosen by A and not by B. A nonce would be a random number that B sends first and that A must sign, and it costs an additional message.\n\nTwo solutions: B stores the messages from the last 60 seconds and rejects repetitions, or the protocol uses a nonce from B. Time stamps also require that the clocks agree, and an attacker who can set B's clock back can use old messages again.\n\nExam tip: signatures and MACs do not prevent replay on their own. Look for a nonce, a counter or a time stamp, and ask who chose it.",
+  "slides": "L5 lecture4 s.4-5, 12; L4 asym s.19",
+  "book": "§31.2 (replay and nonces), §5.9; Stallings 2.5b"
  },
  {
-  "id": "chan-005",
-  "subject": "chan",
-  "added": "2026-12-21",
-  "question": "In a TLS 1.2 handshake the client picks the pre-master secret and encrypts it under the server's RSA public key. An attacker has recorded all traffic, and a year later steals the server's private key. What happens?",
-  "options": [
-   "The attacker can decrypt the recorded sessions, because it can recover the pre-master secrets; ephemeral Diffie-Hellman (as required in TLS 1.3) gives forward secrecy and prevents this.",
-   "Revoking the server certificate also protects the recorded sessions.",
-   "The attacker cannot decrypt anything, because session keys are deleted after each connection.",
-   "The attacker can only decrypt future sessions, not the recorded ones."
-  ],
-  "answer": 0,
-  "explanation": "With RSA key transport, the long-term key decrypts every recorded pre-master secret. With ephemeral DH the session keys depend on fresh secrets that are thrown away, so a later key compromise does not reveal past traffic. This is one reason TLS 1.3 dropped RSA key transport.",
-  "slides": "L5 lecture4 s.52-57",
-  "book": "§31.1 (forward secrecy)"
- },
- {
-  "id": "aac-001",
+  "id": "aac-033",
   "subject": "aac",
-  "added": "2026-12-21",
-  "question": "Which of the following login methods is real multi-factor authentication?",
+  "added": "2026-12-31",
+  "question": "On a Linux server, ls -l shows:\n\n-rwsr-x--- 1 root backup 18320 /usr/bin/savefiles\n\nBob is an ordinary user in the group backup. Carol is an ordinary user who is not in the group. What happens when they try to run the program?",
   "options": [
-   "A fingerprint scan plus a face scan.",
-   "Two different passwords entered one after the other.",
-   "A password plus the answer to a security question.",
-   "A password plus a one-time code from an authenticator app on the user's phone."
-  ],
-  "answer": 3,
-  "explanation": "MFA needs factors from different categories: knowledge (password), possession (phone/app), inherence (biometric). Two items from the same category (two secrets, two biometrics) are still single-factor.",
-  "slides": "L7 aac24 s.6, s.20, s.24",
-  "book": "§14.3, §14.10"
- },
- {
-  "id": "aac-002",
-  "subject": "aac",
-  "added": "2026-12-21",
-  "question": "Under the Bell-LaPadula model, a subject with clearance Secret wants to access objects. Which pair of actions is allowed?",
-  "options": [
-   "Writing to a Confidential document and reading a Confidential document.",
-   "Reading a Top Secret document and writing to a Confidential document.",
-   "Reading a Confidential document and writing to a Top Secret document.",
-   "Reading a Top Secret document and writing to a Top Secret document."
+   "Bob can run it, and it then runs with Bob's own rights. Carol cannot run it.",
+   "Neither can run it, since the s means that only the owner, root, may run it.",
+   "Bob can run it, and it then runs with root's rights. Carol cannot run it.",
+   "Both can run it, since the s gives everyone the right to run it as root."
   ],
   "answer": 2,
-  "explanation": "Bell-LaPadula protects confidentiality: no read up (simple security property) and no write down (*-property). Reading lower and writing higher are allowed. Biba (integrity) is the mirror image: no read down, no write up.",
-  "slides": "L7 aac24 s.40-41",
-  "book": "slides only (Stallings ch. 4)"
+  "explanation": "The group has r-x, so Bob may run the file, and others have ---, so Carol may not. The s in the owner's part is the SetUID bit: the program runs with the owner's rights, here root's. SetUID decides whose rights the program gets, not who may start it.",
+  "details": "The ten characters in ls -l are the file type and three groups of rwx: for the owner, the group and all others.\n\nRead the line -rwsr-x---:\n- Owner (root): rws. Read, write and execute, where s in place of x means that SetUID is also set.\n- Group (backup): r-x. Read and execute.\n- Others: ---. No access.\n\nAs a number this is 4750, where the 4 is SetUID.\n\nTwo questions must be answered separately. Who may start the program? The normal bits decide this: Bob through the group, and Carol not at all. Which rights does it run with? Normally those of the user who starts it, but with SetUID those of the file's owner. The effective user ID becomes root.\n\nWhy the other options are wrong:\n- Running with Bob's own rights is what would happen without the s.\n- SetUID does not give anyone the right to run the file. Carol is still stopped by the last three characters.\n- The s includes the owner's x, but it does not remove the group's right.\n\nIt is a sensible limitation: a SetUID program owned by root is dangerous if it has an error, so few people should be able to start it. Yet each member of backup can still misuse such an error to become root.\n\nExam tip: SetUID = 4000, SetGID = 2000. The command find / -perm /6000 finds both.",
+  "slides": "L7 aac24 s.32-34",
+  "book": "slides only; Stallings §4.4 (ac.md p.13-15)"
  },
  {
-  "id": "aac-003",
+  "id": "aac-034",
   "subject": "aac",
-  "added": "2026-12-21",
-  "question": "In an access control matrix where rows are subjects and columns are objects, which statement is correct?",
+  "added": "2026-12-31",
+  "question": "A web shop gives each customer a session ID at login and stores it in a cookie. The first customer of the day gets 48210, the next gets 48211, and so on. The shop uses HTTPS, two-factor login, and the cookie has the flags Secure and HttpOnly. What is the most serious problem?",
   "options": [
-   "Real systems store the full matrix, because most of its cells are filled.",
-   "An access control list is a row of the matrix stored with the subject; a capability list is a column stored with the object.",
-   "An access control list is a column of the matrix stored with the object; a capability list is a row stored with the subject.",
-   "Capability lists can only be used in mandatory access control."
+   "An attacker on the same Wi-Fi can read the cookie of other customers and use it to take over their sessions.",
+   "There is no serious problem, since an attacker would also need the customer's second factor.",
+   "An attacker can log in, see their own number and try the numbers near it to take over other sessions.",
+   "An attacker can read the customer's password, since the session ID is computed from it."
   ],
   "answer": 2,
-  "explanation": "The matrix is sparse, so it is stored by column (ACLs, e.g. Unix permissions) or by row (capabilities, e.g. tokens). ACLs make 'who can access this file?' easy; capabilities make 'what can this user access?' easy.",
-  "slides": "L7 aac24 s.35-37",
-  "book": "slides only (Stallings §4.3); §35.2 for the general idea"
+  "explanation": "Whoever sends a valid session ID is treated as that customer, without a new login. The IDs must therefore be random and so long that they cannot be guessed. HTTPS, Secure and HttpOnly protect against reading the cookie, but nobody needs to read a number that can be guessed.",
+  "details": "HTTP does not remember who the user is. After a successful login, the server therefore creates a session ID, stores which user it belongs to, and sends it to the browser in a cookie. The browser sends it with each request. For the rest of the session, the ID replaces the password.\n\nThe attack is simple. The attacker logs in with an account of their own and gets 48255. They then change their cookie to 48254, 48253 and so on. The server looks up each number and finds other customers' sessions.\n\nWhy the other options are wrong:\n- HTTPS encrypts the cookie on the network, and Secure ensures that it is never sent without encryption. A listener on the Wi-Fi gets nothing.\n- Two-factor login protects the login itself. It has already been completed by the customer, and the session ID proves this to the server.\n- The numbers simply count upwards, so they contain nothing about the password.\n\nThe book's requirement is that session tokens are random and unpredictable. With 128 random bits there are so many possible values that guessing is hopeless.\n\nExam tip: distinguish between the two ways to get hold of a session. It can be stolen (sniffing, XSS, malware), which the flags and HTTPS make harder, or guessed, where only randomness helps.",
+  "slides": "L7 aac24 s.19",
+  "book": "§20.4, §20.1"
  },
  {
-  "id": "aac-004",
+  "id": "aac-035",
   "subject": "aac",
-  "added": "2026-12-21",
-  "question": "The program /usr/bin/backup is owned by root, has the SetUID bit set, and lets the user choose any output file name. What is the risk?",
+  "added": "2026-12-31",
+  "question": "A hospital has 100 nurses, and all of them need the same 40 permissions. The hospital compares two solutions: giving each nurse each permission directly, or using role-based access control (RBAC) with the role Nurse. How many assignments are needed, and what happens when the nurses need one more permission?",
   "options": [
-   "The SetUID bit only matters for directories, so the program behaves like any other.",
-   "None, because SetUID programs always run with the privileges of the user who starts them.",
-   "Only members of the root group can run it, so ordinary users are not affected.",
-   "Any user who runs it acts with root's effective user ID, so they can overwrite files such as /etc/shadow and escalate their privileges."
-  ],
-  "answer": 3,
-  "explanation": "SetUID makes the process run as the file's owner. A root SetUID program that writes to a user-chosen path is a classic privilege escalation (compare the Xorg CVE-2018-14665 case). Find such files with find / -perm -4000.",
-  "slides": "L7 aac24 s.34; L11 sec22-2 s.20-22",
-  "book": "§1.8 (complete mediation); slides only for SetUID"
- },
- {
-  "id": "aac-005",
-  "subject": "aac",
-  "added": "2026-12-21",
-  "question": "Select the INcorrect statement about passkeys (WebAuthn/FIDO2).",
-  "options": [
-   "The user's fingerprint or PIN is sent to the server, which compares it to a stored template.",
-   "Login is a challenge-response: the device signs a fresh challenge from the server with the private key.",
-   "The server only stores the user's public key, so a server breach leaks nothing that can be reused to log in.",
-   "A phishing site cannot use a passkey, because the credential is bound to the legitimate site's origin."
+   "4,000 directly and 140 with RBAC. The new permission takes 100 changes directly and 1 with RBAC.",
+   "4,000 directly and 4,000 with RBAC. RBAC has the same work, but makes it easier to see who has access.",
+   "4,000 directly and 40 with RBAC. The new permission takes 100 changes directly and 100 with RBAC.",
+   "140 directly and 4,000 with RBAC. The new permission takes 1 change directly and 100 with RBAC."
   ],
   "answer": 0,
-  "explanation": "The PIN or biometric only unlocks the private key on the device (local verification). The server never sees it; it verifies a signature with the stored public key.",
-  "slides": "L7 aac24 s.17",
-  "book": "§12.1 (signatures), §14.2 (challenge-response)"
+  "explanation": "Directly: 100 · 40 = 4,000 assignments. With RBAC, 100 nurses are linked to the role and the role is linked to 40 permissions: 100 + 40 = 140. A new permission is given to the role once, and all the nurses get it. This makes errors and forgotten rights less likely.",
+  "details": "In role-based access control, users do not get permissions directly. There are two relations: users are assigned to roles, and roles are assigned permissions. Slide 44 shows this as two matrices, one with users and roles, and one with roles and objects.\n\nThe calculation:\n- Direct assignment: each of 100 nurses needs 40 permissions, 100 · 40 = 4,000.\n- RBAC: 100 assignments of nurses to the role, plus 40 assignments of permissions to the role, 140 in all.\n- One more permission: 100 changes directly, or one change of the role.\n- A nurse who leaves: remove one role in place of 40 permissions.\n\nFewer changes also mean better security. With 4,000 separate assignments, it is easy to forget to remove some when a nurse changes job. This leads to rights that are no longer needed, against the principle of least privilege.\n\nWhy the other options are wrong:\n- 40 counts only the role's permissions and forgets that the nurses must be linked to the role.\n- 140 and 4,000 have been swapped in one option.\n- RBAC also gives a better overview, but the amount of work is far from the same.\n\nExam tip: RBAC is best when many people have the same job. If the decision depends on many combinations of properties, the number of roles can explode, and ABAC fits better. In RBAC an administrator decides, and in DAC it is the owner of the data.",
+  "slides": "L7 aac24 s.31, 43-45",
+  "book": "slides only; Stallings §4.5 (ac.md p.16-22)"
  },
  {
-  "id": "fw-001",
+  "id": "fw-033",
   "subject": "fw",
-  "added": "2026-12-21",
-  "question": "A phishing email sent from a compromised mail server installs malware that connects to the command-and-control domain update-check.net. In the Diamond Model, what are the malware and the C2 domain?",
+  "added": "2026-12-31",
+  "question": "A manager dismisses an employee and takes back a USB stick with the company's name on it. The employee says: 'I dare you to plug it in.' You are asked to find out what is on the stick, and the result may be used in court. What is the best way to begin?",
   "options": [
-   "The malware is the adversary, and the C2 domain is the victim.",
-   "Both the malware and the C2 domain are capabilities.",
-   "The malware is a capability, and the C2 domain is infrastructure.",
-   "The malware is infrastructure, and the C2 domain is a capability."
-  ],
-  "answer": 2,
-  "explanation": "Diamond vertices: adversary, capability (tools/malware/exploits), infrastructure (IPs, domains, email addresses, servers), victim. Malware is a capability; domains and mail servers are infrastructure.",
-  "slides": "L8 fw26 s.5-11",
-  "book": "slides only (Diamond Model paper §3-8)"
- },
- {
-  "id": "fw-002",
-  "subject": "fw",
-  "added": "2026-12-21",
-  "question": "Select the correct statement about MITRE ATT&CK.",
-  "options": [
-   "Tactics must happen in the fixed left-to-right order of the matrix, exactly like the kill chain.",
-   "A tactic is the adversary's goal (why), a technique is how that goal is reached, and tactics are not a strict sequence, unlike the stages of the cyber kill chain.",
-   "A technique describes why the adversary acts, and a tactic describes how.",
-   "A procedure is a generic description that applies to every adversary."
+   "Scan the stick with anti-virus on an office computer, remove any malware, and make an image of the clean stick.",
+   "Make a full image of the stick through a write blocker, compare hash values, and study the copy on an isolated machine.",
+   "Plug the stick into the manager's laptop, and copy the visible files to a folder before anything can delete them.",
+   "Plug the stick into an isolated machine, open the files on it one by one, and write down what each contains."
   ],
   "answer": 1,
-  "explanation": "Tactic = why (e.g. Persistence), technique = how (e.g. T1078 Valid Accounts), sub-technique = a more specific how, procedure = a specific actor's concrete use. ATT&CK tactics are unordered; the kill chain is a sequence.",
-  "slides": "L8 fw26 s.22-23",
-  "book": "slides only (MITRE ATT&CK)"
+  "explanation": "The stick may contain malware, and it is also evidence. A write blocker prevents changes, a full image includes deleted files, and equal hash values prove that the copy is exact. Working on the copy in isolation protects both the evidence and the company's machines.",
+  "details": "This is the case from the guest lecture on digital forensics. Two concerns meet: safety, because the stick may attack the computer it is plugged into, and evidence, because the content must not be changed.\n\nFollow the collection phase of the investigation process on the slides:\n- Protect: prevent changes to the data. A write blocker lets the computer read the stick but not write to it.\n- Acquire: make an image, a bit-for-bit copy of the whole device. It includes deleted files and space that looks empty.\n- Ensure integrity: compute a hash value of the original and of the image, and compare them.\n\nThe analysis is then done on the copy, on a machine without access to the company's network. Who has had the stick, and when, must be written down to preserve the chain of custody.\n\nWhy the other options are wrong:\n- The manager's laptop could be infected. A copy of the visible files also lacks all deleted ones.\n- An isolated machine protects the network, but opening the files on the original can change it, for example the times of last access.\n- Removing malware changes the evidence, and the malware may be the most important discovery.\n\nExam tip: remember the order: protect, acquire, check the hash, and analyse only the copy. The lecture has no slides in our material, so the details here combine its abstract with slide 70 from lecture 8 and common forensic practice.",
+  "slides": "L14 course README (USB case); L8 frameworks s.50, 70",
+  "book": "slides only; hash properties §7.2"
  },
  {
-  "id": "fw-003",
+  "id": "fw-034",
   "subject": "fw",
-  "added": "2026-12-21",
-  "question": "An attacker gathers a manager's emails into a compressed archive on the victim's machine, and then uploads the archive to a cloud storage account. Which ATT&CK tactics are these two steps?",
+  "added": "2026-12-31",
+  "question": "An analyst has three notes about the same step of an attack:\n\n1. The attacker searched the files on the machine for stored passwords.\n2. The attacker ran the command findstr /si password *.txt on the computer HR-07.\n3. The attacker wanted to get hold of login details.\n\nHow do the notes correspond to the levels in MITRE ATT&CK?",
   "options": [
-   "Lateral Movement, then Command and Control.",
-   "Collection, then Exfiltration.",
-   "Exfiltration, then Collection.",
-   "Discovery, then Impact."
+   "1: tactic, 2: technique or sub-technique, 3: procedure.",
+   "1: technique or sub-technique, 2: tactic, 3: procedure.",
+   "1: technique or sub-technique, 2: procedure, 3: tactic.",
+   "1: procedure, 2: technique or sub-technique, 3: tactic."
+  ],
+  "answer": 2,
+  "explanation": "The tactic is the goal (why): get login details, which is Credential Access. The technique or sub-technique is the method (how): look for passwords in files. The procedure is the concrete way it was done, with a specific command or tool.",
+  "details": "MITRE ATT&CK describes the behaviour of attackers on levels that go from the general to the concrete:\n- Tactic: what the adversary tries to achieve, \"the reason for performing an action\".\n- Technique: how the adversary achieves it.\n- Sub-technique: a more specific version of a technique, with a number after a dot.\n- Procedure: the concrete use, for example of a specific tool or command.\n\nThe three notes, from the top:\n- Note 3 is the goal. The tactic is called Credential Access.\n- Note 1 is the method. The slides have it as T1552.001, Credentials in Files, a sub-technique of Unsecured Credentials.\n- Note 2 is exactly what was done on one machine, which is a procedure.\n\nA simple test is to ask why, how and with what exactly. The options that make note 1 a tactic mix up the method and the goal: nobody searches files for its own sake. The options that make note 3 a procedure overlook that it says nothing about how it was done.\n\nThe levels are useful for defence. If you look only for the exact command, the attacker can easily use another one. If you look for unusual searches through many files, you can discover many different procedures.\n\nExam tip: the tactics are not a sequence, and an attack need not use all of them. This is a difference from the cyber kill chain, where the stages follow each other.",
+  "slides": "L8 frameworks s.23, 31",
+  "book": "slides only (ATT&CK Design and Philosophy §3)"
+ },
+ {
+  "id": "fw-035",
+  "subject": "fw",
+  "added": "2026-12-31",
+  "question": "A web shop has no intrusion detection system. Every night at 3:00, a script goes through the web server's log and looks for signs of attacks. One morning at 10:00, an attacker uses a flaw in the web site over HTTPS and deletes all the orders. What is correct about this solution?",
+  "options": [
+   "It finds the attack at once, but is more expensive than a NIDS, since the server must do additional work.",
+   "It can find traces of the attack, although HTTPS was used, but only 17 hours after the damage was done.",
+   "It stops the attack at 10:00, since the web server writes each request in the log before answering it.",
+   "It cannot find any traces of the attack, since the requests were encrypted when they reached the server."
   ],
   "answer": 1,
-  "explanation": "Collection gathers the data of interest; Exfiltration moves it out of the victim's network. Discovery is learning about the environment; Impact is disrupting or destroying.",
-  "slides": "L8 fw26 s.34, s.36",
-  "book": "slides only (MITRE ATT&CK)"
+  "explanation": "The log is written by the web server itself, after TLS has been decrypted, so encryption is not an obstacle. But the log is read only at 3:00, which is 17 hours later. Logging is cheap and good for investigations, but it neither prevents nor reveals attacks in real time.",
+  "details": "The book describes three ways to detect attacks: a network-based system (NIDS), a host-based system (HIDS), and analysis of logs.\n\nWith logging, the server writes down what happens, and a program reads the log later. Its properties:\n- It uses information from the machine itself, as a HIDS does. The web server sees the decrypted requests, so HTTPS does not hide them.\n- It is cheap, since most web servers already write logs. The only extra work is running the script.\n- It is not done in real time. When something is in the log, it has already happened.\n\nIn the scenario the orders are deleted at 10:00, and the script runs at 3:00 the next night, 17 hours later. The shop needs a backup, and it may use the log to find the flaw.\n\nWhy the other options are wrong:\n- Encryption hides the content on the network, which is a problem for a NIDS, but not for the web server's own log.\n- Writing in a log is not the same as making a decision. Nothing blocks the request.\n- \"At once\" contradicts that the script runs at night, and logging is usually the cheapest of the three.\n\nAnother weakness: an attacker who gets control of the server can delete or change the log. It should therefore be copied to another machine.\n\nExam tip: compare the three by asking what they can see, when they react and what they cost.",
+  "slides": "L8 frameworks s.54, 70, 74-76",
+  "book": "§36.2-36.4"
  },
  {
-  "id": "fw-004",
-  "subject": "fw",
-  "added": "2026-12-21",
-  "question": "An investigator arrives at a compromised server that is still running. What is the best practice?",
-  "options": [
-   "Pull the power plug immediately, so the attacker cannot destroy evidence, and then analyse the disk.",
-   "Analyse the original disk directly, since making an image could change the evidence.",
-   "Capture volatile data such as RAM and live network connections first, following the order of volatility; then image the disk, hash the original and the image to show integrity, and record the chain of custody.",
-   "Run an antivirus scan on the server to remove the malware before anything else."
-  ],
-  "answer": 2,
-  "explanation": "Switching off destroys volatile evidence. Work on a verified copy (matching hashes), never the original, and document who handled the evidence and when (chain of custody).",
-  "slides": "L8 fw26 s.49-50, s.70-73",
-  "book": "§7.2 (hashes for integrity)"
- },
- {
-  "id": "fw-005",
-  "subject": "fw",
-  "added": "2026-12-21",
-  "question": "Select the correct statement about intrusion detection.",
-  "options": [
-   "Anomaly-based detection can detect previously unknown attacks, but it usually produces more false positives than rule-based detection.",
-   "A false positive is an attack that the IDS failed to detect.",
-   "Rule-based (signature) detection is the best way to detect new zero-day attacks.",
-   "Anomaly-based detection needs a signature for every attack it detects."
-  ],
-  "answer": 0,
-  "explanation": "Rule-based detection matches known indicators (few false positives, misses new attacks). Anomaly-based detection flags deviations from learned normal behaviour (finds new attacks, more false alarms). False positive = alarm without an attack; false negative = missed attack.",
-  "slides": "L8 fw26 s.75-76",
-  "book": "§36.5, §36.7-36.8"
- },
- {
-  "id": "pen-001",
+  "id": "pen-033",
   "subject": "pen",
-  "added": "2026-12-21",
-  "question": "A login form builds the query \"SELECT * FROM users WHERE name='\" + name + \"' AND pw='\" + pw + \"'\". Which value for name logs the attacker in as the first user in the table, whatever password is typed?",
+  "added": "2026-12-31",
+  "question": "A bank marks its session cookie so that the browser only sends it with requests that come from the bank's own pages (SameSite). Alice is logged in to the bank and visits an attacker's page, which automatically sends a form to https://bank.example/transfer. What happens?",
   "options": [
-   "<script>alert(1)</script>",
-   "admin\" OR \"1\"=\"1",
-   "' AND 1=0 -- ",
-   "' OR 1=1 -- "
+   "The transfer goes through, since the attacker's page can read the cookie and put it into the form.",
+   "The transfer goes through, since the browser always sends the bank's cookies with requests to the bank.",
+   "The request is never sent, since the same-origin policy forbids a page to send forms to other sites.",
+   "The request reaches the bank without the cookie, so the bank does not treat it as coming from Alice."
   ],
   "answer": 3,
-  "explanation": "The quote closes the string, OR 1=1 makes the WHERE clause true for every row, and -- comments out the password check. Double quotes do not close a single-quoted string; AND 1=0 matches nothing; the last one is XSS, not SQL injection. The fix is a parameterized query (prepared statement).",
-  "slides": "L9 sec22-1 s.23-29",
-  "book": "§17.2-17.3, §17.5"
+  "explanation": "Cross-site request forgery works because the browser normally attaches the cookie by itself. With SameSite the cookie is left out when the request comes from another site, so the bank sees a visitor who is not logged in. The book recommends it as an additional layer besides CSRF tokens.",
+  "details": "In cross-site request forgery (CSRF), the attacker gets the victim's browser to send a request to a site where the victim is logged in. The browser attaches the cookies for that site, so the server believes that the user wanted the request. The attacker never sees the cookie.\n\nWith the SameSite attribute, the browser checks where the request comes from. The attacker's page is a different site than bank.example, so the cookie is left out. The form still arrives, but without a session ID, and the bank asks for a login.\n\nWhy the other options are wrong:\n- Sending the cookies along is what happens without the attribute, and it is the reason why CSRF is possible.\n- The same-origin policy prevents a page from reading content from another origin. It does not prevent the page from sending a form there.\n- The attacker's page has no access to cookies that belong to the bank's domain.\n\nSameSite has limits. The book notes that not all browsers support it and recommends it as defence in depth. The main defence is a random CSRF token in the bank's own form. In addition, neither of them helps if the bank has an XSS error: a script on the bank's own page sends its requests from the right site.\n\nExam tip: CSRF misuses the server's trust in the browser, while XSS misuses the user's trust in the site. CSRF is in the reading, but not on the slides.",
+  "slides": "not on slides (L9 required reading)",
+  "book": "§21.1, §21.2, §21.4"
  },
  {
-  "id": "pen-002",
+  "id": "pen-034",
   "subject": "pen",
-  "added": "2026-12-21",
-  "question": "A forum shows user comments without escaping them. An attacker posts a comment with a script that sends document.cookie to the attacker's server. Which countermeasures address this?",
+  "added": "2026-12-31",
+  "question": "The page https://shop.example/welcome.html contains a script that takes the part of its own address after #, decodes it and inserts it into the page as HTML. The shop installs a filter in front of the web server that blocks all requests containing <script or other suspicious tags. An attacker sends customers this kind of link:\n\nhttps://shop.example/welcome.html#<malicious HTML>\n\nDoes the filter stop the attack?",
   "options": [
-   "Using prepared statements for all database queries.",
-   "A firewall that blocks incoming traffic to port 80.",
-   "Serving the forum over HTTPS only.",
-   "Contextual output escaping (or setting text with textContent), with HttpOnly session cookies and a Content Security Policy as extra layers."
+   "Yes, since the browser runs only scripts that have first been approved by the web server.",
+   "No, since the browser does not send the part after # to the server, so the filter never sees it.",
+   "Yes, since the whole address is sent to the server, where the filter finds the malicious HTML.",
+   "No, since the traffic is encrypted with HTTPS all the way into the database of the shop."
   ],
-  "answer": 3,
-  "explanation": "This is stored (server) XSS: the fix is to never let user data be interpreted as HTML/JS. HttpOnly stops scripts reading the cookie, and CSP limits which scripts can run, but neither replaces escaping. Prepared statements fix SQL injection; HTTPS does not stop XSS.",
-  "slides": "L9 sec22-1 s.30-35",
-  "book": "§20.1, §22.1, §22.3-22.4"
+  "answer": 1,
+  "explanation": "The part after # (the fragment) is used only by the browser and is not included in the HTTP request. The error is in the page's own script, so this is Client XSS. It must be corrected there, for example by using textContent, which inserts the value as text.",
+  "details": "A URL can have several parts: scheme, host, port, path, query (after ?) and fragment (after #). The browser sends the path and the query to the server. The fragment is kept in the browser, where it is typically used to jump to a place on the page. Scripts on the page can read it.\n\nThe course of the attack:\n- The customer clicks on the link. The server receives only a request for /welcome.html, which looks completely normal.\n- The server returns the same page as always.\n- The page's script reads the fragment and inserts it as HTML. The attacker's code runs with the shop's origin.\n\nThis is Client XSS, also called DOM-based XSS. The payload is neither in the request nor in the response, so neither the filter nor the server's log shows it.\n\nWhy the other options are wrong:\n- The whole address is not sent. With ?name=... the filter would have had a chance, because the query is sent.\n- HTTPS is not the reason. The filter can be placed where the traffic has been decrypted, and still finds nothing.\n- Browsers run the scripts they find in a page. Only a Content Security Policy sets limits to this.\n\nThe right solution is in the page: use textContent in place of inserting HTML.\n\nExam tip: the slides distinguish Server XSS from Client XSS by where the error is. An error in the client's code must be corrected in the client's code.",
+  "slides": "L9 sec22-1 s.9, 30, 33-35",
+  "book": "§18.1 (anchor), §18.9; Client XSS: slides only"
  },
  {
-  "id": "pen-003",
+  "id": "pen-035",
   "subject": "pen",
-  "added": "2026-12-21",
-  "question": "During a pentest you can run commands on a target that sits behind a firewall blocking all incoming connections but allowing outgoing ones. Which kind of shell should you use?",
+  "added": "2026-12-31",
+  "question": "During an authorised pentest you have an SSH login on the machine 130.226.0.10, which can reach 30 internal web servers that you cannot reach directly. On your own machine you run:\n\nssh -N -D 1080 tester@130.226.0.10\n\nYou then set proxychains to use a SOCKS proxy at localhost, port 1080. What have you achieved?",
   "options": [
-   "A reverse shell: the attacker listens (e.g. nc -l -p 4444) and the target connects out to the attacker.",
-   "A bind shell: the target listens on a port and the attacker connects to it.",
-   "An nmap scan, which gives a shell on every open port.",
-   "No shell is possible, because the firewall blocks incoming connections."
+   "The 30 servers can now connect to port 1080 on your machine, which gives you a reverse shell on each.",
+   "Your tools can reach all 30 servers through 130.226.0.10, and the servers see its address as the source.",
+   "Your tools can reach all 30 servers directly, and the servers see your own machine's address as the source.",
+   "Your tools can reach one of the servers through port 1080, and you need 29 more commands for the others."
   ],
-  "answer": 0,
-  "explanation": "The question is who listens. A bind shell needs an inbound connection to the target, which the firewall blocks. A reverse shell uses an outbound connection, which is allowed (it also works behind NAT).",
-  "slides": "L11 sec22-2 s.6-7",
-  "book": "slides only"
- },
- {
-  "id": "pen-004",
-  "subject": "pen",
-  "added": "2026-12-21",
-  "question": "Select the correct statement about Metasploit terminology.",
-  "options": [
-   "The payload takes advantage of the vulnerability, and the exploit is the code that runs afterwards.",
-   "An encoder is a module that finds vulnerabilities in the target.",
-   "An exploit is code that takes advantage of a vulnerability; the payload is the code that runs on the target after a successful exploit, for example a reverse shell.",
-   "A payload is the nmap scan used to find vulnerable services."
-  ],
-  "answer": 2,
-  "explanation": "Vulnerability = weakness; exploit = how you use it; payload = what you run once in. Encoders transform the payload (e.g. to avoid bad characters or detection).",
-  "slides": "L9 sec22-1 s.15; L11 sec22-2 s.8-11",
-  "book": "slides only"
- },
- {
-  "id": "pen-005",
-  "subject": "pen",
-  "added": "2026-12-21",
-  "question": "Select the INcorrect statement about hardening a Linux web server.",
-  "options": [
-   "Running the web server as an unprivileged user such as www-data limits the damage if it is compromised.",
-   "A host-based firewall that only allows the ports the server needs follows the principle of minimum exposure.",
-   "If the server sits behind a network firewall, hardening the host itself is unnecessary.",
-   "Disabling services that are not needed reduces the attack surface."
-  ],
-  "answer": 2,
-  "explanation": "Defence in depth: the network firewall can be bypassed (e.g. via an allowed port, or from inside), so the host should be hardened too. NIST SP 800-123 lists the steps, ending with testing.",
-  "slides": "L11 sec22-2 s.23-27",
-  "book": "§1.5, §35.1"
+  "answer": 1,
+  "explanation": "The option -D gives dynamic port forwarding: SSH acts as a SOCKS proxy, and the program states for each connection where it should go. The option -L forwards to one fixed address and port. In both cases it is the machine in the middle that connects to the target.",
+  "details": "Attackers and testers often gain access to one machine and use it to reach others behind the firewall. This is called pivoting. The slides show two ways to do it with SSH:\n- Static forwarding, ssh -N -L <local port>:<target>:<target port>: one local port leads to one fixed target.\n- Dynamic forwarding, ssh -N -D <local port>: the local port is a SOCKS proxy. The program tells the proxy for each connection which address and port it wants.\n\nThe option -N means that no command is run on the remote machine. The program proxychains makes ordinary tools, such as msfconsole, send their connections through the proxy.\n\nThe route is: your tool, port 1080 on your own machine, the encrypted SSH connection, 130.226.0.10, and then the internal server. The last part is made by 130.226.0.10, so its address is in the server's log.\n\nWhy the other options are wrong:\n- One target per command describes -L and not -D.\n- Nothing connects back to you, and no shell is started. Forwarding only transports traffic.\n- There is no direct route to the servers, so your own address is not the source.\n\nLesson for the defender: a firewall at the edge does not help when a machine inside has been taken over. Divide the network, and limit what each machine can reach.\n\nExam tip: -L is one fixed target, and -D is any target through a proxy.",
+  "slides": "L11 sec22-2 s.27, 30",
+  "book": "slides only; related: §35.1"
  }
 ]
