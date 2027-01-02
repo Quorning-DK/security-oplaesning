@@ -30,7 +30,7 @@ def main():
     data = json.load(open(path)) if os.path.exists(path) else {"subjects": SUBJECTS, "questions": []}
     data["subjects"] = SUBJECTS
     qs = data["questions"]
-    seen = {q["q"].strip().lower() for q in qs}
+    seen = {q["question"].strip().lower() for q in qs}
     today = datetime.date.today().isoformat()
     added = []
     for n in new:
